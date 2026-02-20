@@ -1,0 +1,4822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Site Verification -->
+    <meta name="google-site-verification" content="kCYBYHKA4RtNqyk4O50YZoFFx-D3B-b_h0QU4HAyGM0" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="SmartTendance – AI facial recognition attendance system, powered by Nigeria Security Printing and Minting Plc. Secure QR code & real-time staff portal.">
+    <meta name="keywords" content="attendance system, facial recognition, QR code attendance, NSPM, Nigeria Security Printing and Minting, staff portal, staff management, SmartTendance">
+    <meta name="author" content="SmartTendance, powered by NSPM Plc">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smarttendance-staff-v1.web.app/">
+    <meta property="og:title" content="SmartTendance – NSPM Plc attendance system">
+    <meta property="og:description" content="Enterprise attendance with QR & facial recognition, powered by Nigeria Security Printing and Minting Plc.">
+    <meta property="og:image" content="https://smarttendance-staff-v1.web.app/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://smarttendance-staff-v1.web.app/">
+    <meta property="twitter:title" content="SmartTendance – NSPM Plc">
+    <meta property="twitter:description" content="AI attendance system by SmartTendance, backed by Nigeria Security Printing and Minting Plc.">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SmartTendance",
+      "url": "https://smarttendance-staff-v1.web.app",
+      "description": "AI-powered facial recognition attendance system. Staff portal, powered by Nigeria Security Printing and Minting Plc.",
+      "applicationCategory": "EducationApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "SmartTendance",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "general enquiries",
+            "email": "info@mintnigeria.com"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "business.sales@mintnigeria.com"
+          }
+        ]
+      },
+      "potentialAction": {
+        "@type": "LoginAction",
+        "target": "https://smarttendance-staff-v1.web.app#login"
+      }
+    }
+    </script>
+    
+    <title>SmartTendance – NSPM Plc | AI Attendance System</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#22aa44">
+    
+    <!-- iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SmartTendance NSPM">
+    <link rel="apple-touch-icon" href="icons/ios/180.png">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <!-- jsQR for scanning -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- Firebase Configuration - UPDATED to nspm-d4b5b -->
+    <script>
+        // Firebase Configuration for nspm-d4b5b
+        const firebaseConfig = {
+            apiKey: "AIzaSyCuZF7no0X_uaFnqWTtOIzBlHEMLDTFyv0",
+            authDomain: "nspm-d4b5b.firebaseapp.com",
+            databaseURL: "https://nspm-d4b5b-default-rtdb.firebaseio.com",
+            projectId: "nspm-d4b5b",
+            storageBucket: "nspm-d4b5b.firebasestorage.app",
+            messagingSenderId: "434056574953",
+            appId: "1:434056574953:web:82a6f5e35e409c361ebd78",
+            measurementId: "G-R2VGJXEZG1"
+        };
+
+        let app, database, db, auth;
+        try {
+            app = firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+            db = firebase.firestore();
+            auth = firebase.auth();
+            console.log("✅ Firebase initialized with nspm-d4b5b");
+            console.log("🔐 Auth: nspm-d4b5b");
+            console.log("🗄️ Database: nspm-d4b5b");
+        } catch (error) {
+            console.error("❌ Firebase initialization error:", error);
+        }
+    </script>
+    
+    <style>
+        /* ==================== LANDING PAGE STYLES ==================== */
+        .landing-container {
+            display: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .landing-container.active {
+            display: block;
+        }
+        
+        /* Landing Page Header */
+        .landing-header {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #44ff44 0%, #22cc22 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: black;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            color: #44ff44;
+            margin: 0;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin: 0;
+        }
+        
+        .landing-nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .landing-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .landing-nav a:hover {
+            color: #44ff44;
+        }
+        
+        .landing-cta {
+            background: #44ff44;
+            color: black;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .landing-cta:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px 40px;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #44ff44, #22cc22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .hero-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(68, 255, 68, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #44ff44;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn-primary {
+            background: #44ff44;
+            color: black;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(68, 255, 68, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid #44ff44;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: #44ff44;
+            color: black;
+        }
+        
+        .hero-image {
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 80px 40px;
+            background: #0a0a0a;
+            color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #44ff44;
+            margin-bottom: 15px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: #1a1a1a;
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #44ff44;
+            box-shadow: 0 15px 30px rgba(68, 255, 68, 0.2);
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            color: #44ff44;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #44ff44;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            padding: 80px 40px;
+            background: #0a0a0a;
+            color: white;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 30px;
+            background: #1a1a1a;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #44ff44 0%, #22cc22 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: black;
+            margin: 0 auto 20px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #44ff44;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(68, 255, 68, 0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            max-width: 300px;
+            text-align: left;
+        }
+        
+        .contact-item i {
+            color: #44ff44;
+            font-size: 24px;
+            min-width: 30px;
+        }
+        
+        .contact-item .contact-details {
+            flex: 1;
+        }
+        
+        .contact-item .contact-details h4 {
+            color: #44ff44;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .light-mode .contact-item .contact-details h4 {
+            color: #0066cc;
+        }
+        
+        .contact-item .contact-details p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+        
+        .light-mode .contact-item .contact-details p {
+            color: #666;
+        }
+        
+        /* Footer */
+        .landing-footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .landing-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1a1a1a;
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .landing-nav.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-item {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+        
+        /* ==================== EXISTING CSS CONTINUES ==================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #22aa44;
+            --primary-dark: #1a8833;
+            --primary-light: #2dcc55;
+            --secondary: #1a8833;
+            --danger: #ff5555;
+            --warning: #ffaa00;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --gray: #cccccc;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            color: #333333;
+        }
+
+        /* ==================== AUTHENTICATION STYLES ==================== */
+        .auth-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+        
+        body.light-mode .auth-container {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+        }
+        
+        .auth-box {
+            background: #2a2a2a;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            overflow: hidden;
+            border: 1px solid #333;
+            display: flex;
+            min-height: 650px;
+        }
+        
+        body.light-mode .auth-box {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-right: 1px solid #333;
+        }
+        
+        body.light-mode .auth-left {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border-right: 1px solid #ddd;
+        }
+        
+        .auth-right {
+            flex: 1.2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .auth-header {
+            color: #44ff44;
+            padding-bottom: 30px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            margin-bottom: 30px;
+        }
+        
+        body.light-mode .auth-header {
+            color: #007bff;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .auth-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .auth-header p {
+            opacity: 0.9;
+            font-size: 16px;
+            color: #cccccc;
+        }
+        
+        body.light-mode .auth-header p {
+            color: #666666;
+        }
+        
+        .auth-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .auth-left-content h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #44ff44;
+        }
+        
+        body.light-mode .auth-left-content h2 {
+            color: #007bff;
+        }
+        
+        .auth-left-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+        
+        body.light-mode .auth-left-content p {
+            color: #666666;
+        }
+        
+        .features-list {
+            text-align: left;
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .feature-item i {
+            color: #44ff44;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        body.light-mode .feature-item i {
+            color: #007bff;
+        }
+        
+        /* Staff Badge */
+        .staff-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 15px;
+            gap: 12px;
+            border: 1px solid #44ff44;
+        }
+        
+        body.light-mode .staff-badge {
+            background: #e0e0e0;
+            border: 1px solid #007bff;
+        }
+        
+        .staff-badge i {
+            color: #44ff44;
+            font-size: 22px;
+        }
+        
+        body.light-mode .staff-badge i {
+            color: #007bff;
+        }
+        
+        .staff-badge span {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        /* Form Toggle */
+        .form-toggle {
+            display: flex;
+            margin-bottom: 30px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 6px;
+        }
+        
+        body.light-mode .form-toggle {
+            background: #e0e0e0;
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #cccccc;
+            font-size: 16px;
+        }
+        
+        body.light-mode .toggle-btn {
+            color: #666666;
+        }
+        
+        .toggle-btn.active {
+            background: #44ff44;
+            color: #000000;
+        }
+        
+        body.light-mode .toggle-btn.active {
+            background: #007bff;
+            color: #ffffff;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #cccccc;
+        }
+        
+        body.light-mode .form-group label {
+            color: #666666;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon input, .input-with-icon select {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #333;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #1a1a1a;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            
+        }
+        
+        body.light-mode .input-with-icon input, 
+        body.light-mode .input-with-icon select {
+            border: 2px solid #ddd;
+            background: #f9f9f9;
+            color: #333333;
+        }
+        
+        .input-with-icon input:focus, .input-with-icon select:focus {
+            border-color: #44ff44;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(68, 255, 68, 0.2);
+        }
+        
+        body.light-mode .input-with-icon input:focus, 
+        body.light-mode .input-with-icon select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+        }
+        
+        .input-with-icon.error input {
+            border-color: #ff4444;
+        }
+        
+        .error-message {
+            color: #ff4444;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        /* Two-column layout for signup form */
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* TikTok-style Password Strength Indicator */
+        .password-strength-container {
+            margin-top: 12px;
+        }
+        
+        .strength-meter {
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        body.light-mode .strength-meter {
+            background: #ddd;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .strength-fill.weak {
+            background: #ff4444;
+            width: 25%;
+        }
+        
+        .strength-fill.fair {
+            background: #ffaa00;
+            width: 50%;
+        }
+        
+        .strength-fill.good {
+            background: #44aaff;
+            width: 75%;
+        }
+        
+        .strength-fill.strong {
+            background: #44ff44;
+            width: 100%;
+        }
+        
+        .strength-text {
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .strength-label {
+            color: #888;
+        }
+        
+        body.light-mode .strength-label {
+            color: #666;
+        }
+        
+        .strength-value {
+            font-weight: 600;
+        }
+        
+        .strength-requirements {
+            font-size: 13px;
+            color: #888;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        body.light-mode .strength-requirements {
+            color: #666;
+        }
+        
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        
+        .requirement i {
+            margin-right: 8px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .requirement.valid {
+            color: #44ff44;
+        }
+        
+        .requirement.valid i {
+            color: #44ff44;
+        }
+        
+        .requirement.invalid {
+            color: #888;
+        }
+        
+        .requirement.invalid i {
+            color: #888;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px;
+            background: #44ff44;
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        body.light-mode .btn {
+            background: #007bff;
+            color: #ffffff;
+        }
+        
+        .btn:hover {
+            background: #33dd33;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(68, 255, 68, 0.3);
+        }
+        
+        body.light-mode .btn:hover {
+            background: #0056b3;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            font-size: 15px;
+            color: #cccccc;
+        }
+        
+        body.light-mode .terms {
+            color: #666666;
+        }
+        
+        .terms input {
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+        
+        .terms a {
+            color: #44ff44;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        body.light-mode .terms a {
+            color: #007bff;
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .forgot-password a {
+            color: #44ff44;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        
+        body.light-mode .forgot-password a {
+            color: #007bff;
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            color: white;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #333;
+            border-top: 6px solid #44ff44;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 25px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Result Modal */
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 30px;
+        }
+        
+        body.light-mode .result-modal {
+            background: rgba(0,0,0,0.7);
+        }
+        
+        .result-content {
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid #44ff44;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        body.light-mode .result-content {
+            background: #ffffff;
+            border: 3px solid #007bff;
+        }
+        
+        .result-success {
+            border-color: #44ff44;
+        }
+        
+        body.light-mode .result-success {
+            border-color: #007bff;
+        }
+        
+        .result-error {
+            border-color: #ff4444;
+        }
+        
+        .result-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-box {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .auth-left {
+                border-right: none;
+                border-bottom: 1px solid #333;
+                padding: 40px 30px;
+            }
+            
+            body.light-mode .auth-left {
+                border-bottom: 1px solid #ddd;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        /* ==================== DASHBOARD/CLOCK IN STYLES ==================== */
+        .app-container {
+            display: none;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .app-container.active {
+            display: block;
+        }
+        
+        /* HEADER STYLES */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 1px solid #333333;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .light-mode .header {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border: 1px solid #cccccc;
+            color: #333333;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            color: #44ff44;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 10px rgba(68, 255, 68, 0.3);
+        }
+        
+        .light-mode .header h1 {
+            color: #0066cc;
+            text-shadow: 0 2px 10px rgba(0, 102, 204, 0.2);
+        }
+        
+        .nav-buttons {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, #44ff44 0%, #22cc22 100%);
+            color: #000;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(68, 255, 68, 0.3);
+        }
+        
+        .light-mode .nav-btn {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(68, 255, 68, 0.5);
+        }
+        
+        .light-mode .nav-btn:hover {
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.5);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #ff5555 0%, #cc2222 100%);
+            color: white;
+        }
+        
+        .light-mode .nav-btn.active {
+            background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .light-mode .stat-card {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border: 1px solid #cccccc;
+            color: #333333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .light-mode .stat-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #44ff44;
+            margin: 10px 0;
+        }
+        
+        .light-mode .stat-number {
+            color: #0066cc;
+        }
+        
+        .clockins-container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333333;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .light-mode .clockins-container {
+            background: #f0f0f0;
+            border: 1px solid #cccccc;
+            color: #333333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-header {
+            background: #2a2a2a;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #44ff44;
+        }
+        
+        .light-mode .table-header {
+            background: #e0e0e0;
+            border-bottom: 2px solid #0066cc;
+        }
+        
+        .clockins-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .clockins-table th {
+            background: #2a2a2a;
+            color: #44ff44;
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #44ff44;
+        }
+        
+        .light-mode .clockins-table th {
+            background: #e0e0e0;
+            color: #0066cc;
+            border-bottom: 2px solid #0066cc;
+        }
+        
+        .clockins-table td {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            color: #ffffff;
+        }
+        
+        .light-mode .clockins-table td {
+            border-bottom: 1px solid #cccccc;
+            color: #333333;
+        }
+        
+        .clockins-table tr:hover {
+            background: #2a2a2a;
+        }
+        
+        .light-mode .clockins-table tr:hover {
+            background: #e8e8e8;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-clockin { background: #113311; color: #44ff44; border: 1px solid #44ff44; }
+        .status-clockout { background: #331111; color: #ff5555; border: 1px solid #ff5555; }
+        
+        .light-mode .status-clockin { background: #e6ffe6; color: #006600; border: 1px solid #006600; }
+        .light-mode .status-clockout { background: #ffe6e6; color: #cc0000; border: 1px solid #cc0000; }
+        
+        .dashboard-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            margin: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-btn-primary { background: #44ff44; color: #000; }
+        .dashboard-btn-warning { background: #ffff44; color: #000; }
+        .dashboard-btn-danger { background: #ff5555; color: #fff; }
+        .dashboard-btn-info { background: #2196f3; color: #fff; }
+        .dashboard-btn-success { background: #28a745; color: #fff; }
+        
+        .light-mode .dashboard-btn-primary { background: #0066cc; color: #fff; }
+        .light-mode .dashboard-btn-warning { background: #ff9900; color: #fff; }
+        .light-mode .dashboard-btn-danger { background: #cc0000; color: #fff; }
+        .light-mode .dashboard-btn-info { background: #006699; color: #fff; }
+        .light-mode .dashboard-btn-success { background: #28a745; color: #fff; }
+        
+        .dashboard-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* QR MODAL STYLES */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .light-mode .modal {
+            background: rgba(0,0,0,0.7);
+        }
+        
+        .modal-content {
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #44ff44;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .light-mode .modal-content {
+            background: #f0f0f0;
+            border: 2px solid #0066cc;
+            color: #333333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .qr-code-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 20px 0;
+            border: 3px solid #44ff44;
+        }
+        
+        .light-mode .qr-code-container {
+            border: 3px solid #0066cc;
+        }
+        
+        .qr-code-image {
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+        
+        .qr-info {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        
+        .light-mode .qr-info {
+            background: #e0e0e0;
+        }
+        
+        .qr-info p {
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .qr-info strong {
+            color: #44ff44;
+        }
+        
+        .light-mode .qr-info strong {
+            color: #0066cc;
+        }
+        
+        .qr-timer {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            background: #1a1a1a;
+        }
+        
+        .light-mode .qr-timer {
+            background: #f0f0f0;
+        }
+        
+        .timer-warning {
+            color: #ffff44;
+            animation: blink 1s infinite;
+        }
+        
+        .timer-danger {
+            color: #ff5555;
+            animation: blink 0.5s infinite;
+        }
+        
+        .auto-scan-status {
+            background: #113311;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #44ff44;
+        }
+        
+        .light-mode .auto-scan-status {
+            background: #e6ffe6;
+            border: 1px solid #006600;
+        }
+        
+        .scan-progress {
+            width: 100%;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .light-mode .scan-progress {
+            background: #ddd;
+        }
+        
+        .scan-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #44ff44, #22cc22);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Live Scanning Indicator */
+        .live-scanning-indicator {
+            display: inline-flex;
+            align-items: center;
+            background: #113311;
+            color: #44ff44;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+            border: 1px solid #44ff44;
+            animation: pulse-green 1.5s infinite;
+        }
+        
+        .live-scanning-indicator i {
+            margin-right: 5px;
+        }
+        
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(68, 255, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(68, 255, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(68, 255, 68, 0); }
+        }
+        
+        /* FORM STYLES */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        
+        .light-mode .form-group label {
+            color: #333;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            background: #1a1a1a;
+            color: white;
+            border: 1px solid #444;
+        }
+        
+        .light-mode .form-group input, .light-mode .form-group select {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+        }
+        
+        .scan-instruction {
+            background: #113311;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            border: 2px solid #44ff44;
+        }
+        
+        .light-mode .scan-instruction {
+            background: #e6ffe6;
+            border: 2px solid #006600;
+        }
+        
+        .scan-instruction h3 {
+            color: #44ff44;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .light-mode .scan-instruction h3 {
+            color: #006600;
+        }
+        
+        /* STAFF SCANNER STYLES - UPDATED WITH CAMERA */
+        .scanner-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .camera-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #44ff44;
+        }
+        
+        #video {
+            width: 100%;
+            height: auto;
+            display: none;
+        }
+        
+        #camera-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+        }
+        
+        #camera-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #44ff44;
+        }
+        
+        .scanner-controls {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .scan-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            border: 3px solid rgba(68, 255, 68, 0.5);
+        }
+        
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: #44ff44;
+            animation: scan 2s infinite;
+            box-shadow: 0 0 10px #44ff44;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            50% { top: 100%; }
+            100% { top: 0; }
+        }
+        
+        .scanner-placeholder {
+            width: 300px;
+            height: 300px;
+            background: #2a2a2a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            border: 2px solid #44ff44;
+            margin: 20px 0;
+        }
+        
+        .light-mode .scanner-placeholder {
+            background: #e0e0e0;
+            border: 2px solid #0066cc;
+        }
+        
+        .scanner-instructions-full {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+        
+        .light-mode .scanner-instructions-full {
+            background: #e0e0e0;
+        }
+        
+        .scanner-instructions-full ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .scanner-instructions-full li {
+            margin-bottom: 10px;
+        }
+        
+        /* SETTINGS STYLES */
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .settings-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #333333;
+        }
+        
+        .light-mode .settings-card {
+            background: #f0f0f0;
+            border: 1px solid #cccccc;
+        }
+        
+        .settings-card h3 {
+            color: #44ff44;
+            margin-bottom: 15px;
+        }
+        
+        .light-mode .settings-card h3 {
+            color: #0066cc;
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        .light-mode .setting-item {
+            border-bottom: 1px solid #cccccc;
+        }
+        
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .light-mode .slider {
+            background-color: #ccc;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #44ff44;
+        }
+        
+        .light-mode input:checked + .slider {
+            background-color: #0066cc;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Sync Status Banner */
+        .sync-status {
+            background: linear-gradient(135deg, #44ff44 0%, #22cc22 100%);
+            color: #000;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 12px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Notification Styles */
+        #scanNotification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #44ff44;
+            color: #000;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 5px 15px rgba(68, 255, 68, 0.5);
+            animation: slideIn 0.3s ease;
+        }
+        
+        /* Beautiful Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease, fadeOut 0.5s ease 3s forwards;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .notification-success {
+            background: linear-gradient(135deg, #44ff44 0%, #22cc22 100%);
+            color: #000;
+            border-left: 5px solid #1a8833;
+        }
+        
+        .notification-info {
+            background: linear-gradient(135deg, #4488ff 0%, #2266cc 100%);
+            color: #fff;
+            border-left: 5px solid #1a4488;
+        }
+        
+        .notification-warning {
+            background: linear-gradient(135deg, #ffff44 0%, #cccc22 100%);
+            color: #000;
+            border-left: 5px solid #888833;
+        }
+        
+        .notification-danger {
+            background: linear-gradient(135deg, #ff5555 0%, #cc2222 100%);
+            color: #fff;
+            border-left: 5px solid #881a1a;
+        }
+        
+        .notification-icon {
+            font-size: 24px;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .notification-message {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        /* Pulse animation for real-time updates */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .scan-update {
+            animation: pulse 0.5s ease;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        /* Staff Info Panel - Updated for top-right corner - REMOVED STAFF NAME AND ID */
+        .staff-info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid #44ff44;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 250px;
+            z-index: 10;
+        }
+        
+        .light-mode .staff-info-panel {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border: 1px solid #0066cc;
+        }
+        
+        .staff-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #44ff44;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .light-mode .staff-avatar {
+            background: #0066cc;
+            color: #fff;
+        }
+        
+        .staff-details {
+            flex: 1;
+        }
+        
+        .staff-details h3 {
+            color: #44ff44;
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: normal;
+        }
+        
+        .light-mode .staff-details h3 {
+            color: #0066cc;
+        }
+        
+        .staff-details p {
+            margin: 5px 0;
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        .light-mode .staff-details p {
+            color: #666;
+        }
+        
+        .staff-details .dept-info {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #44ff44;
+        }
+        
+        .light-mode .staff-details .dept-info {
+            color: #0066cc;
+        }
+        
+        .staff-details .location-info {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #44ff44;
+        }
+        
+        .light-mode .staff-details .location-info {
+            color: #0066cc;
+        }
+        
+        /* Logout button in settings */
+        .logout-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        .light-mode .logout-section {
+            border-top: 1px solid #ccc;
+        }
+        
+        @media (max-width: 600px) {
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notification {
+                max-width: 300px;
+                right: 10px;
+                left: 10px;
+            }
+            
+            .staff-info-panel {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 15px auto;
+                max-width: 100%;
+            }
+        }
+
+        /* Beautiful App Icon */
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #44ff44 0%, #22cc22 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(68, 255, 68, 0.3);
+        }
+        
+        .app-icon i {
+            font-size: 36px;
+            color: #000;
+        }
+        
+        .light-mode .app-icon {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.3);
+        }
+        
+        .light-mode .app-icon i {
+            color: #fff;
+        }
+
+        /* ==================== PWA STYLES ==================== */
+        
+        /* PWA Installation Banner */
+        .pwa-install-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 15px 20px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10000;
+            border-top: 2px solid #44ff44;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+        }
+        
+        .light-mode .pwa-install-banner {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border-top: 2px solid #0066cc;
+        }
+        
+        .pwa-install-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .pwa-install-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #44ff44 0%, #22cc22 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .light-mode .pwa-install-icon {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+        }
+        
+        .pwa-install-text h4 {
+            color: #44ff44;
+            margin-bottom: 5px;
+        }
+        
+        .light-mode .pwa-install-text h4 {
+            color: #0066cc;
+        }
+        
+        .pwa-install-text p {
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        .light-mode .pwa-install-text p {
+            color: #666;
+        }
+        
+        .pwa-install-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Offline Indicator */
+        .offline-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ff5555;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            z-index: 10001;
+            display: none;
+        }
+        
+        .offline-indicator.online {
+            background: #44ff44;
+            color: #000;
+        }
+        
+        /* App Update Notification */
+        .app-update-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #4488ff 0%, #2266cc 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            z-index: 10002;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .app-update-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Export dropdown */
+        .export-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .export-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #2a2a2a;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            border: 1px solid #44ff44;
+        }
+        
+        .export-dropdown-content button {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        
+        .export-dropdown-content button:hover {
+            background-color: #44ff44;
+            color: black;
+        }
+        
+        .export-dropdown:hover .export-dropdown-content {
+            display: block;
+        }
+        
+        .light-mode .export-dropdown-content {
+            background-color: #f0f0f0;
+            border: 1px solid #0066cc;
+        }
+        
+        .light-mode .export-dropdown-content button {
+            color: #333;
+        }
+        
+        .light-mode .export-dropdown-content button:hover {
+            background-color: #0066cc;
+            color: white;
+        }
+
+        /* Staff Attendance Table Styles */
+        .staff-attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .staff-attendance-table th {
+            background: #2a2a2a;
+            color: #44ff44;
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+        }
+        
+        .staff-attendance-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+            font-size: 12px;
+        }
+        
+        .staff-attendance-table tr:hover {
+            background: #2a2a2a;
+        }
+        
+        .staff-attendance-table .present-badge {
+            background: #113311;
+            color: #44ff44;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .light-mode .staff-attendance-table th {
+            background: #e0e0e0;
+            color: #0066cc;
+        }
+        
+        .light-mode .staff-attendance-table td {
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .light-mode .staff-attendance-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .light-mode .staff-attendance-table .present-badge {
+            background: #e6ffe6;
+            color: #006600;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== LANDING PAGE ==================== -->
+    <div id="landingPage" class="landing-container active">
+        <!-- Header -->
+        <header class="landing-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>SmartTendance</h1>
+                    <p>Powered by Nigeria Security Printing and Minting Plc</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="landing-nav">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#contact">Contact</a>
+                <div class="landing-cta" onclick="goToApp()">
+                    <i class="fas fa-sign-in-alt"></i> Access App
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Secure Attendance by NSPM Plc</h2>
+                    <p>SmartTendance combines QR code scanning with facial recognition, backed by the security standards of Nigeria Security Printing and Minting Plc. Trusted for institutions nationwide.</p>
+                    
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div>
+                                <h4>QR Code Scanning</h4>
+                                <p>Quick and contactless clock in/out</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <h4>AI Facial Recognition</h4>
+                                <p>Advanced biometric verification</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <h4>NSPM Backed</h4>
+                                <p>Enterprise-grade security & printing</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="goToApp()">
+                            <i class="fas fa-rocket"></i> Get Started
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div style="background: linear-gradient(135deg, #44ff44, #22cc22); padding: 30px; border-radius: 20px; display: inline-block;">
+                        <i class="fas fa-id-card" style="font-size: 200px; color: black;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="section-title">
+                <h2>NSPM Plc Integration</h2>
+                <p>Staff records are securely managed</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Abubakar Sule Minjibir</h3>
+                    <p>Director of Corporate Services, NSPM Plc – oversees staff records and compliance.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-user-cog"></i>
+                    <h3>Adesoji ogungbesan</h3>
+                    <p>Head of ICT, NSPM Plc – manages technical infrastructure and system integrity.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Muhammad Mustapha</h3>
+                    <p>Chief Security Officer, NSPM Plc – ensures secure attendance processing and data protection.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Simple process for efficient staff attendance management</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Staff Starts Shift</h3>
+                    <p>Staff logs in and generates a unique QR code for clock in.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Staff Scans QR</h3>
+                    <p>Staff use the SmartTendance mobile app to scan the QR code for clock in.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Clock In/Out Recorded</h3>
+                    <p>Clock in/out is instantly recorded in the system with facial verification for accuracy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" id="contact">
+            <h2>Ready to Transform Your Staff Attendance?</h2>
+            <p>Join hundreds of organizations already using SmartTendance, backed by NSPM Plc</p>
+            
+            <div style="margin: 40px 0;">
+                <button class="btn-primary" style="padding: 20px 40px; font-size: 18px;" onclick="goToApp()">
+                    <i class="fas fa-id-card"></i> Access Staff Portal
+                </button>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-details">
+                        <h4>General/Business Enquiries</h4>
+                        <p>info@mintnigeria.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-briefcase"></i>
+                    <div class="contact-details">
+                        <h4>Sales/Business Development</h4>
+                        <p>business.sales@mintnigeria.com</p>
+                        <p style="font-size: 12px; opacity: 0.8;">For commercial matters</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="contact-details">
+                        <h4>Data Protection Office</h4>
+                        <p>+234 9462 83203</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="contact-details">
+                        <h4>General Enquiries</h4>
+                        <p>+234 9062 274657</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="landing-footer">
+            <div class="footer-content">
+                <div style="margin-bottom: 20px;">
+                    <div class="logo" style="justify-content: center;">
+                        <div class="logo-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>SmartTendance</h1>
+                            <p>Powered by Nigeria Security Printing and Minting Plc</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p>© 2025 SmartTendance. All rights reserved.</p>
+                <p style="margin-top: 10px; opacity: 0.7;">Nigeria Security Printing and Minting Plc - Official Partner</p>
+                
+                <div style="margin-top: 30px;">
+                    <p style="margin-bottom: 10px;">NSPM Plc Leadership</p>
+                    <p style="font-size: 14px; opacity: 0.8;">Abubakar Sule Minjibir · Adesoji Ogungbesan · Muhammad Mustapha</p>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button class="btn-secondary" onclick="goToApp()">
+                        <i class="fas fa-sign-in-alt"></i> Go to Staff Login
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== PWA ELEMENTS ==================== -->
+    
+    <!-- Offline Indicator -->
+    <div id="offlineIndicator" class="offline-indicator">
+        <i class="fas fa-wifi"></i> You are currently offline
+    </div>
+    
+    <!-- App Update Notification -->
+    <div id="appUpdateNotification" class="app-update-notification">
+        <div>
+            <i class="fas fa-sync-alt"></i> New version available
+        </div>
+        <div class="app-update-buttons">
+            <button class="dashboard-btn dashboard-btn-primary" onclick="updateApp()">
+                Update Now
+            </button>
+            <button class="dashboard-btn dashboard-btn-danger" onclick="dismissUpdate()">
+                Later
+            </button>
+        </div>
+    </div>
+    
+    <!-- PWA Install Banner -->
+    <div id="pwaInstallBanner" class="pwa-install-banner">
+        <div class="pwa-install-content">
+            <div class="pwa-install-icon">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <div class="pwa-install-text">
+                <h4>Install SmartTendance</h4>
+                <p>Get the full app experience on your device</p>
+            </div>
+        </div>
+        <div class="pwa-install-buttons">
+            <button class="dashboard-btn dashboard-btn-primary" onclick="installPWA()">
+                Install
+            </button>
+            <button class="dashboard-btn dashboard-btn-danger" onclick="dismissInstallBanner()">
+                Not Now
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== AUTHENTICATION SECTION ==================== -->
+    <div id="authSection" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-left">
+                <div class="auth-left-content">
+                    <!-- Beautiful App Icon -->
+                    <div class="app-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h2>SmartTendance<br>Staff Portal</h2>
+                    <p>Secured by Nigeria Security Printing and Minting Plc. Manage attendance with confidence.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time clock in/out tracking</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Automated reporting and analytics</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>NSPM Plc certified security</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="auth-right">
+                <div class="auth-header">
+                    <div class="app-icon" style="width: 60px; height: 60px; margin: 0 auto 15px;">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h1>Staff Authentication</h1>
+                    <p>Access your attendance management dashboard</p>
+                </div>
+                
+                <div class="auth-body">
+                    <!-- Staff Badge -->
+                    <div class="staff-badge">
+                        <i class="fas fa-id-badge"></i>
+                        <span>NSPM Staff Portal</span>
+                    </div>
+                    
+                    <div class="form-toggle">
+                        <button class="toggle-btn active" id="loginToggle">Login</button>
+                        <button class="toggle-btn" id="signupToggle">Sign Up</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form active" autocomplete="off">
+                        <div class="form-group">
+                            <label for="loginId"><i class="fas fa-id-card"></i> Staff ID (NSPM Staff ID)</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="loginId" placeholder="e.g., NSPM/STF/001" required autocomplete="off">
+                            </div>
+                            <div class="error-message" id="loginIdError">Please enter a valid staff ID</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="off">
+                            </div>
+                            <div class="error-message" id="loginPasswordError">Please enter your password</div>
+                        </div>
+                        
+                        <div class="terms">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="loginButton">
+                            <i class="fas fa-sign-in-alt"></i> Login to NSPM Staff Portal
+                        </button>
+
+                        <div class="forgot-password">
+                            <a href="#" id="forgotPasswordLink">Forgot your password?</a>
+                        </div>
+                    </form>
+                    
+                    <!-- Signup Form -->
+                    <form id="signupForm" class="auth-form" autocomplete="off">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                                <div class="input-with-icon">
+                                    <input type="text" id="fullName" placeholder="Enter your full name" required autocomplete="off">
+                                </div>
+                                <div class="error-message" id="fullNameError">Please enter your full name</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Institutional Email</label>
+                                <div class="input-with-icon">
+                                    <input type="email" id="email" placeholder="Enter your institutional email" required autocomplete="off">
+                                </div>
+                                <div class="error-message" id="emailError">Please enter a valid institutional email</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userId"><i class="fas fa-id-badge"></i> NSPM Staff ID</label>
+                                <div class="input-with-icon">
+                                    <input type="text" id="userId" placeholder="e.g., NSPM/STF/001" required autocomplete="off">
+                                </div>
+                                <div class="error-message" id="userIdError">Please enter a valid staff ID</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="institution"><i class="fas fa-university"></i> University/College/Organization</label>
+                                <div class="input-with-icon">
+                                    <input type="text" id="institution" placeholder="Enter your institution" required autocomplete="off">
+                                </div>
+                                <div class="error-message" id="institutionError">Please enter your institution</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="department"><i class="fas fa-building"></i> Department / Faculty</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="department" placeholder="Enter your department" required autocomplete="off">
+                            </div>
+                            <div class="error-message" id="departmentError">Please enter your department</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupPassword"><i class="fas fa-key"></i> Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="signupPassword" placeholder="Create a strong password" required autocomplete="new-password">
+                            </div>
+                            
+                            <!-- TikTok-style Password Strength Indicator -->
+                            <div class="password-strength-container">
+                                <div class="strength-meter">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <div class="strength-text">
+                                    <span class="strength-label" id="strengthLabel">Password strength</span>
+                                    <span class="strength-value" id="strengthValue"></span>
+                                </div>
+                                <div class="strength-requirements">
+                                    <div class="requirement invalid" id="reqLength">
+                                        <i class="fas fa-circle"></i>
+                                        <span>At least 8 characters</span>
+                                    </div>
+                                    <div class="requirement invalid" id="reqUppercase">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Uppercase letter</span>
+                                    </div>
+                                    <div class="requirement invalid" id="reqLowercase">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Lowercase letter</span>
+                                    </div>
+                                    <div class="requirement invalid" id="reqNumber">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Number</span>
+                                    </div>
+                                    <div class="requirement invalid" id="reqSymbol">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Symbol</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="error-message" id="signupPasswordError">Password must meet all requirements</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword"><i class="fas fa-key"></i> Confirm Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="confirmPassword" placeholder="Confirm your password" required autocomplete="off">
+                            </div>
+                            <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+                        </div>
+                        
+                        <div class="terms">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of NSPM Plc</label>
+                        </div>
+                        <div class="error-message" id="termsError">You must agree to the terms and conditions</div>
+                        
+                        <button type="submit" class="btn" id="signupButton">
+                            <i class="fas fa-user-plus"></i> Create NSPM Staff Account
+                        </button>
+                    </form>
+
+                    <!-- Forgot Password Form -->
+                    <form id="forgotPasswordForm" class="auth-form" autocomplete="off">
+                        <div class="form-group">
+                            <label for="forgotEmail"><i class="fas fa-envelope"></i> Institutional Email</label>
+                            <div class="input-with-icon">
+                                <input type="email" id="forgotEmail" placeholder="Enter your institutional email" required autocomplete="off">
+                            </div>
+                            <div class="error-message" id="forgotEmailError">Please enter a valid institutional email</div>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="resetPasswordButton">
+                            <i class="fas fa-paper-plane"></i> Send Reset Instructions
+                        </button>
+
+                        <div class="forgot-password">
+                            <a href="#" id="backToLoginLink">Back to Login</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CLOCK IN SECTION ==================== -->
+    <div id="clockin" class="app-container">
+        <div class="header">
+            <h1><i class="fas fa-clock"></i> SmartTendance - NSPM Plc Clock In</h1>
+            <p>Powered by Nigeria Security Printing and Minting Plc - Track your clock in sessions</p>
+            
+            <!-- Staff Info Panel - Only Department and Location -->
+            <div class="staff-info-panel" id="staffInfoPanel" style="display: none;">
+                <div class="staff-avatar" id="staffAvatar">U</div>
+                <div class="staff-details">
+                    <h3>Staff Information</h3>
+                    <div class="dept-info">
+                        <i class="fas fa-building"></i>
+                        <span><strong>Dept:</strong> <span id="staffDept">Computer Science</span></span>
+                    </div>
+                    <div class="location-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Location:</strong> <span id="staffLocation">Main Office</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showApp('clockin')">
+                    <i class="fas fa-clock"></i> Clock In
+                </button>
+                <button class="nav-btn" onclick="showApp('clockout')">
+                    <i class="fas fa-door-open"></i> Clock Out
+                </button>
+                <button class="nav-btn" onclick="showApp('staffScanner')">
+                    <i class="fas fa-qrcode"></i> Staff Scanner
+                </button>
+                <button class="nav-btn" onclick="showApp('settings')">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-clock fa-2x"></i>
+                <div class="stat-number" id="totalClockIns">0</div>
+                <div>Total Clock Ins</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-door-open fa-2x"></i>
+                <div class="stat-number" id="activeSessions">0</div>
+                <div>Active Sessions</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check fa-2x"></i>
+                <div class="stat-number" id="totalStaff">0</div>
+                <div>Total Staff</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line fa-2x"></i>
+                <div class="stat-number" id="attendanceRate">0%</div>
+                <div>Attendance Rate</div>
+            </div>
+        </div>
+
+        <div class="clockins-container">
+            <div class="table-header">
+                <h3><i class="fas fa-list"></i> All Clock In Sessions</h3>
+                <div style="display: flex; gap: 10px;">
+                    <div class="export-dropdown">
+                        <button class="dashboard-btn dashboard-btn-primary">
+                            <i class="fas fa-download"></i> Export Data ▼
+                        </button>
+                        <div class="export-dropdown-content">
+                            <button onclick="exportClockInData('csv')"><i class="fas fa-file-csv"></i> Export as CSV</button>
+                            <button onclick="exportClockInData('excel')"><i class="fas fa-file-excel"></i> Export as Excel</button>
+                            <button onclick="exportClockInData('pdf')"><i class="fas fa-file-pdf"></i> Export as PDF</button>
+                        </div>
+                    </div>
+                    <button class="dashboard-btn dashboard-btn-primary" onclick="openClockInModal()">
+                        <i class="fas fa-plus"></i> Start Clock In
+                    </button>
+                    <button class="dashboard-btn dashboard-btn-danger" onclick="deleteSelectClockIns()">
+                        <i class="fas fa-trash"></i> Delete Select
+                    </button>
+                </div>
+            </div>
+            <table class="clockins-table" id="clockInTable">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAllClockIns" onchange="toggleSelectAllClockIns(this)"></th>
+                        <th>Clock In Time</th>
+                        <th>Department</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clockInsTableBody">
+                    <!-- Clock In records will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CLOCK OUT SECTION -->
+    <div id="clockout" class="app-container">
+        <div class="header">
+            <h1><i class="fas fa-door-open"></i> Clock Out Management</h1>
+            <p>Start clock out sessions and manage completed shifts</p>
+            
+            <!-- Staff Info Panel - Only Department and Location -->
+            <div class="staff-info-panel" id="staffInfoPanelClockout" style="display: none;">
+                <div class="staff-avatar" id="staffAvatarClockout">U</div>
+                <div class="staff-details">
+                    <h3>Staff Information</h3>
+                    <div class="dept-info">
+                        <i class="fas fa-building"></i>
+                        <span><strong>Dept:</strong> <span id="staffDeptClockout">Computer Science</span></span>
+                    </div>
+                    <div class="location-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Location:</strong> <span id="staffLocationClockout">Main Office</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showApp('clockin')">Clock In</button>
+                <button class="nav-btn active" onclick="showApp('clockout')">Clock Out</button>
+                <button class="nav-btn" onclick="showApp('staffScanner')">Staff Scanner</button>
+                <button class="nav-btn" onclick="showApp('settings')">Settings</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-clock fa-2x"></i>
+                <div class="stat-number" id="totalClockOuts">0</div>
+                <div>Total Clock Outs</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check fa-2x"></i>
+                <div class="stat-number" id="completedToday">0</div>
+                <div>Completed Today</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-hourglass-half fa-2x"></i>
+                <div class="stat-number" id="avgDuration">0</div>
+                <div>Avg. Duration</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-percent fa-2x"></i>
+                <div class="stat-number" id="completionRate">0%</div>
+                <div>Completion Rate</div>
+            </div>
+        </div>
+
+        <div class="clockins-container">
+            <div class="table-header">
+                <h3><i class="fas fa-list"></i> Active Clock Out Sessions</h3>
+                <div>
+                    <button class="dashboard-btn dashboard-btn-primary" onclick="openClockOutModal()">
+                        <i class="fas fa-plus"></i> Start Clock Out
+                    </button>
+                    <button class="dashboard-btn dashboard-btn-danger" onclick="deleteSelectClockOuts()">
+                        <i class="fas fa-trash"></i> Delete Select
+                    </button>
+                </div>
+            </div>
+            <table class="clockins-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAllClockOuts" onchange="toggleSelectAllClockOuts(this)"></th>
+                        <th>Clock Out Time</th>
+                        <th>Department</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clockOutTableBody">
+                    <!-- Clock Out records will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="clockins-container" style="margin-top: 30px;">
+            <div class="table-header">
+                <h3><i class="fas fa-history"></i> Completed Clock Out Sessions & Staff Attendance</h3>
+                <div>
+                    <button class="dashboard-btn dashboard-btn-primary" onclick="exportClockoutData()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="dashboard-btn dashboard-btn-danger" onclick="clearCompletedSessions()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Session Selection Dropdown -->
+            <div style="padding: 15px; border-bottom: 1px solid #333;">
+                <label for="completedSessionSelect" style="color: #44ff44; margin-right: 10px;">Select Session:</label>
+                <select id="completedSessionSelect" onchange="loadCompletedSessionAttendance()" style="padding: 8px; border-radius: 5px; background: #1a1a1a; color: white; border: 1px solid #44ff44;">
+                    <option value="">-- Select a completed session --</option>
+                </select>
+            </div>
+            
+            <!-- Staff Attendance Table for Selected Session -->
+            <div id="sessionAttendanceContainer" style="padding: 15px; display: none;">
+                <h4 style="color: #44ff44; margin-bottom: 10px;">
+                    <i class="fas fa-users"></i> Staff Who Clocked Out
+                </h4>
+                <table class="staff-attendance-table" id="staffAttendanceTable">
+                    <thead>
+                        <tr>
+                            <th>Staff Name</th>
+                            <th>Staff ID</th>
+                            <th>Department</th>
+                            <th>Location</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffAttendanceBody">
+                        <!-- Staff attendance records will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAFF SCANNER SECTION - COMPLETELY REWRITTEN WITH WORKING CAMERA -->
+    <div id="staffScanner" class="app-container">
+        <div class="header">
+            <h1><i class="fas fa-qrcode"></i> Staff Scanner</h1>
+            <p>QR Code-based clock in/out – powered by NSPM Plc</p>
+            
+            <!-- Staff Info Panel - Only Department and Location -->
+            <div class="staff-info-panel" id="staffInfoPanelScanner" style="display: none;">
+                <div class="staff-avatar" id="staffAvatarScanner">U</div>
+                <div class="staff-details">
+                    <h3>Staff Information</h3>
+                    <div class="dept-info">
+                        <i class="fas fa-building"></i>
+                        <span><strong>Dept:</strong> <span id="staffDeptScanner">Computer Science</span></span>
+                    </div>
+                    <div class="location-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Location:</strong> <span id="staffLocationScanner">Main Office</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showApp('clockin')">Clock In</button>
+                <button class="nav-btn" onclick="showApp('clockout')">Clock Out</button>
+                <button class="nav-btn active" onclick="showApp('staffScanner')">Staff Scanner</button>
+                <button class="nav-btn" onclick="showApp('settings')">Settings</button>
+            </div>
+        </div>
+
+        <div class="scanner-container">
+            <!-- Camera Section -->
+            <div class="camera-wrapper">
+                <video id="scanner-video" playsinline autoplay style="display: none;"></video>
+                <div id="camera-placeholder">
+                    <i class="fas fa-camera"></i>
+                    <p>Camera is off</p>
+                    <button class="dashboard-btn dashboard-btn-primary" onclick="startScanner()" style="margin-top: 15px;">
+                        <i class="fas fa-play"></i> Start Camera
+                    </button>
+                </div>
+                <canvas id="scanner-canvas" style="display: none;"></canvas>
+            </div>
+
+            <!-- Scanner Controls -->
+            <div class="scanner-controls">
+                <button class="dashboard-btn dashboard-btn-primary" onclick="startScanner()" id="startScannerBtn">
+                    <i class="fas fa-play"></i> Start Scanner
+                </button>
+                <button class="dashboard-btn dashboard-btn-danger" onclick="stopScanner()" id="stopScannerBtn" style="display: none;">
+                    <i class="fas fa-stop"></i> Stop Scanner
+                </button>
+            </div>
+
+            <!-- Scan Status -->
+            <div id="scanStatus" style="margin: 20px 0; color: #44ff44;">
+                <i class="fas fa-info-circle"></i> Scanner is ready
+            </div>
+
+            <!-- Instructions -->
+            <div class="scanner-instructions-full">
+                <h4><i class="fas fa-info-circle"></i> How to scan:</h4>
+                <ol>
+                    <li>Click "Start Scanner" to activate your camera</li>
+                    <li>Hold your phone steady over the QR code</li>
+                    <li>The scan will happen automatically when a valid QR code is detected</li>
+                    <li>Your attendance will be recorded instantly</li>
+                </ol>
+                
+                <div style="background: #113311; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #44ff44;">
+                    <h5 style="color: #44ff44; margin-bottom: 10px;"><i class="fas fa-bolt"></i> Instant Recording</h5>
+                    <p style="color: #ccc; font-size: 14px;">When you scan a valid QR code, your attendance will appear immediately in your history and in the completed sessions list.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS SECTION -->
+    <div id="settings" class="app-container">
+        <div class="header">
+            <h1><i class="fas fa-cog"></i> Settings</h1>
+            <p>Customize your SmartTendance experience</p>
+            
+            <!-- Staff Info Panel - Only Department and Location -->
+            <div class="staff-info-panel" id="staffInfoPanelSettings" style="display: none;">
+                <div class="staff-avatar" id="staffAvatarSettings">U</div>
+                <div class="staff-details">
+                    <h3>Staff Information</h3>
+                    <div class="dept-info">
+                        <i class="fas fa-building"></i>
+                        <span><strong>Dept:</strong> <span id="staffDeptSettings">Computer Science</span></span>
+                    </div>
+                    <div class="location-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Location:</strong> <span id="staffLocationSettings">Main Office</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showApp('clockin')">Clock In</button>
+                <button class="nav-btn" onclick="showApp('clockout')">Clock Out</button>
+                <button class="nav-btn" onclick="showApp('staffScanner')">Staff Scanner</button>
+                <button class="nav-btn active" onclick="showApp('settings')">Settings</button>
+            </div>
+        </div>
+
+        <div class="settings-container">
+            <div class="settings-card">
+                <h3><i class="fas fa-building"></i> NSPM Staff Information</h3>
+                <div class="setting-item">
+                    <span>Department</span>
+                    <span id="settingsStaffDept">Loading...</span>
+                </div>
+                <div class="setting-item">
+                    <span>Location</span>
+                    <span id="settingsStaffLocation">Loading...</span>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h3><i class="fas fa-palette"></i> Appearance</h3>
+                <div class="setting-item">
+                    <span>Dark Mode</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle" checked onchange="toggleDarkMode(this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h3><i class="fas fa-database"></i> Data Management</h3>
+                <div class="setting-item">
+                    <span>Auto Backup</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="autoBackup">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Export All Data</span>
+                    <button class="dashboard-btn dashboard-btn-primary" onclick="exportAllData()">Export</button>
+                </div>
+            </div>
+            
+            <div class="settings-card logout-section">
+                <h3><i class="fas fa-sign-out-alt"></i> Logout</h3>
+                <div class="setting-item">
+                    <span>Sign out of your NSPM account</span>
+                    <button class="dashboard-btn dashboard-btn-danger" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== UPDATED MODALS - REMOVED STAFF ID AND NAME ==================== -->
+    
+    <!-- NEW CLOCK IN MODAL - REMOVED STAFF ID AND NAME -->
+    <div id="newClockInModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #44ff44;"><i class="fas fa-plus"></i> Start Clock In Session</h3>
+            <form id="newClockInForm" autocomplete="off">
+                <div class="form-group">
+                    <label><i class="fas fa-building"></i> Department</label>
+                    <input type="text" id="newClockInDepartment" placeholder="Enter department" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location/Zone</label>
+                    <input type="text" id="newClockInLocation" placeholder="Enter location" required autocomplete="off">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" onclick="closeClockInModal()" class="dashboard-btn dashboard-btn-danger">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="dashboard-btn dashboard-btn-primary">
+                        <i class="fas fa-play"></i> Start Clock In
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NEW CLOCK OUT MODAL - REMOVED STAFF ID AND NAME -->
+    <div id="newClockOutModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #ff5555;"><i class="fas fa-plus"></i> Start Clock Out Session</h3>
+            <form id="newClockOutForm" autocomplete="off">
+                <div class="form-group">
+                    <label><i class="fas fa-building"></i> Department</label>
+                    <input type="text" id="newClockOutDepartment" placeholder="Enter department" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location/Zone</label>
+                    <input type="text" id="newClockOutLocation" placeholder="Enter location" required autocomplete="off">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" onclick="closeClockOutModal()" class="dashboard-btn dashboard-btn-danger">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="dashboard-btn dashboard-btn-primary">
+                        <i class="fas fa-play"></i> Start Clock Out
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- QR CODE MODAL (For Clock In) -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #44ff44;"><i class="fas fa-qrcode"></i> Clock In QR Code</h3>
+            
+            <div class="qr-code-container" id="qrCodeContainer">
+                <!-- QR Code will be generated here -->
+                <div style="text-align: center; color: #000;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p>Generating QR Code...</p>
+                </div>
+            </div>
+            
+            <div class="qr-timer" id="qrTimer">
+                <span>Valid for:</span> <span id="timerValue">10:00</span>
+            </div>
+
+            <!-- Live Scanning Indicator -->
+            <div class="live-scanning-indicator">
+                <i class="fas fa-satellite-dish"></i> LIVE SCANNING
+            </div>
+
+            <!-- Auto Scan Status -->
+            <div class="auto-scan-status">
+                <h4><i class="fas fa-robot"></i> Automatic Scanning Active</h4>
+                <p id="autoScanInfo">Waiting for staff scans...</p>
+                
+                <div class="scan-progress">
+                    <div class="scan-progress-bar" id="scanProgressBar"></div>
+                </div>
+                
+                <p id="scanStats"><span id="scannedCount">0</span> staff scanned / <span id="totalStaffCount">0</span> total staff</p>
+            </div>
+            
+            <div class="qr-info">
+                <p><strong>Department:</strong> <span id="qrStaffDept">Computer Science</span></p>
+                <p><strong>Location:</strong> <span id="qrStaffLocation">Main Office</span></p>
+                <p><strong>Session ID:</strong> <span id="qrSessionId" style="font-size: 10px; word-break: break-all;"></span></p>
+            </div>
+            
+            <div class="scan-instruction">
+                <h3><i class="fas fa-bolt" style="color: #44ff44;"></i> Instant Live Scanning</h3>
+                <p>Clock In appears <strong>IMMEDIATELY</strong> after scanning with SmartTendance app</p>
+                <div style="background: #113311; padding: 10px; border-radius: 5px; margin: 10px 0; border: 1px solid #44ff44;">
+                    <i class="fas fa-sync-alt fa-spin" style="color: #44ff44;"></i>
+                    <strong>LIVE UPDATING:</strong> 
+                    <span id="liveStatus">Waiting for scans...</span>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button onclick="closeQRModal()" class="dashboard-btn dashboard-btn-danger">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <button onclick="refreshQRCode()" class="dashboard-btn dashboard-btn-primary">
+                    <i class="fas fa-sync-alt"></i> Refresh QR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLOCK OUT QR MODAL -->
+    <div id="clockOutQrModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #ff5555;"><i class="fas fa-qrcode"></i> Clock Out QR Code</h3>
+            
+            <div class="qr-code-container" id="clockOutQrCodeContainer">
+                <!-- QR Code will be generated here -->
+                <div style="text-align: center; color: #000;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p>Generating QR Code...</p>
+                </div>
+            </div>
+            
+            <div class="qr-timer" id="clockOutQrTimer">
+                <span>Valid for:</span> <span id="clockOutTimerValue">10:00</span>
+            </div>
+
+            <!-- Live Scanning Indicator -->
+            <div class="live-scanning-indicator" style="background: #331111; border-color: #ff5555; color: #ff5555;">
+                <i class="fas fa-satellite-dish"></i> CLOCK OUT MODE
+            </div>
+
+            <!-- Auto Scan Status -->
+            <div class="auto-scan-status" style="background: #331111; border-color: #ff5555;">
+                <h4 style="color: #ff5555;"><i class="fas fa-robot"></i> Clock Out Scanning Active</h4>
+                <p id="clockOutAutoScanInfo">Waiting for staff to clock out...</p>
+                
+                <div class="scan-progress">
+                    <div class="scan-progress-bar" id="clockOutScanProgressBar" style="background: linear-gradient(90deg, #ff5555, #cc2222);"></div>
+                </div>
+                
+                <p id="clockOutScanStats"><span id="clockOutScannedCount">0</span> staff clocked out</p>
+            </div>
+            
+            <div class="qr-info">
+                <p><strong>Department:</strong> <span id="clockOutQrStaffDept">Computer Science</span></p>
+                <p><strong>Location:</strong> <span id="clockOutQrStaffLocation">Main Office</span></p>
+                <p><strong>Session ID:</strong> <span id="clockOutQrSessionId" style="font-size: 10px; word-break: break-all;"></span></p>
+            </div>
+            
+            <div class="scan-instruction" style="background: #331111; border-color: #ff5555;">
+                <h3 style="color: #ff5555;"><i class="fas fa-bolt"></i> Clock Out Mode</h3>
+                <p>Staff scan this QR code to <strong style="color: #ff5555;">CLOCK OUT</strong> immediately</p>
+                <div style="background: #442222; padding: 10px; border-radius: 5px; margin: 10px 0; border: 1px solid #ff5555;">
+                    <i class="fas fa-exclamation-triangle" style="color: #ff5555;"></i>
+                    <strong>WARNING:</strong> Scanning will complete the clock out process
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button onclick="closeClockOutQRModal()" class="dashboard-btn dashboard-btn-danger">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <button onclick="refreshClockOutQRCode()" class="dashboard-btn dashboard-btn-primary">
+                    <i class="fas fa-sync-alt"></i> Refresh QR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loadingMessage">Processing...</p>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="result-modal" id="resultModal" style="display: none;">
+        <div class="result-content" id="resultContent">
+            <div class="result-icon" id="resultIcon"></div>
+            <h3 id="resultTitle">Success</h3>
+            <p id="resultMessage" style="margin: 15px 0;"></p>
+            <button class="btn" onclick="closeResult()" style="background: #44ff44; color: #000;">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== LANDING PAGE FUNCTIONS ====================
+        function toggleMobileMenu() {
+            const nav = document.querySelector('.landing-nav');
+            nav.classList.toggle('active');
+        }
+
+        function goToApp() {
+            // Hide landing page
+            document.getElementById('landingPage').classList.remove('active');
+            // Show auth section
+            document.getElementById('authSection').style.display = 'flex';
+            // Hide all app containers
+            document.getElementById('clockin').style.display = 'none';
+            document.getElementById('clockout').style.display = 'none';
+            document.getElementById('staffScanner').style.display = 'none';
+            document.getElementById('settings').style.display = 'none';
+            window.scrollTo(0, 0);
+            window.history.pushState({}, '', '#login');
+        }
+
+        if (window.location.hash === '#login') {
+            goToApp();
+        }
+
+        // ==================== CLEAN START ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            clearAllStoredData();
+            initApp();
+        });
+
+        function clearAllStoredData() {
+            console.log("🔄 Clearing all stored data for fresh start...");
+            localStorage.removeItem('lastUsedStaff');
+            localStorage.removeItem('lastUsedLocations');
+            localStorage.removeItem('recentEmails');
+            localStorage.removeItem('formCache');
+            sessionStorage.clear();
+        }
+
+        // ==================== PWA FUNCTIONALITY ====================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').catch(error => {
+                    console.log('ServiceWorker registration failed: ', error);
+                });
+            });
+        }
+
+        window.addEventListener('online', function() {
+            document.getElementById('offlineIndicator').style.display = 'none';
+            showNotification('success', 'Back Online', 'Your connection has been restored.');
+        });
+
+        window.addEventListener('offline', function() {
+            document.getElementById('offlineIndicator').style.display = 'block';
+            showNotification('warning', 'Offline Mode', 'You are currently offline. Some features may be limited.');
+        });
+
+        let deferredPrompt;
+        const installBanner = document.getElementById('pwaInstallBanner');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            setTimeout(() => {
+                if (!isAppInstalled()) {
+                    installBanner.style.display = 'flex';
+                }
+            }, 5000);
+        });
+
+        function dismissInstallBanner() {
+            installBanner.style.display = 'none';
+            localStorage.setItem('installBannerDismissed', Date.now().toString());
+        }
+
+        function isAppInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches || 
+                   window.navigator.standalone ||
+                   document.referrer.includes('android-app://');
+        }
+
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showNotification('success', 'App Installed', 'SmartTendance has been installed successfully!');
+            }
+            deferredPrompt = null;
+            installBanner.style.display = 'none';
+        }
+
+        // ==================== AUTHENTICATION ====================
+        let currentUser = null;
+        let users = [];
+        let clockIns = [];
+        let clockOuts = [];
+        let currentSessionId = null;
+        let currentClockOutSessionId = null;
+        let qrTimerInterval;
+        let clockOutQrTimerInterval;
+        let realTimeListener;
+
+        // Scanner variables
+        let scannerVideo = null;
+        let scannerCanvas = null;
+        let scannerContext = null;
+        let scannerStream = null;
+        let scanInterval = null;
+        let isScanning = false;
+
+        // Attendance records storage
+        let attendanceRecords = [];
+
+        function initApp() {
+            // Check for saved user
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                // User is logged in, show app
+                document.getElementById('landingPage').classList.remove('active');
+                document.getElementById('authSection').style.display = 'none';
+                showApp('clockin');
+            } else {
+                // No saved user, show landing page
+                document.getElementById('landingPage').classList.add('active');
+                document.getElementById('authSection').style.display = 'none';
+            }
+            setupEventListeners();
+            initPWA();
+            
+            // Load saved clock ins from localStorage
+            const savedClockIns = localStorage.getItem('clockIns');
+            if (savedClockIns) {
+                clockIns = JSON.parse(savedClockIns);
+            } else {
+                clockIns = [];
+            }
+            
+            // Load saved clock outs from localStorage
+            const savedClockOuts = localStorage.getItem('clockOuts');
+            if (savedClockOuts) {
+                clockOuts = JSON.parse(savedClockOuts);
+            } else {
+                clockOuts = [];
+            }
+
+            // Load attendance records
+            const savedAttendance = localStorage.getItem('attendanceRecords');
+            if (savedAttendance) {
+                attendanceRecords = JSON.parse(savedAttendance);
+            } else {
+                attendanceRecords = [];
+                localStorage.setItem('attendanceRecords', JSON.stringify([]));
+            }
+            
+            // Add sample data if empty
+            if (clockIns.length === 0 && clockOuts.length === 0) {
+                const now = new Date();
+                const sampleClockIns = [
+                    {
+                        id: 1,
+                        sessionId: 'session_1',
+                        department: 'Computer Science',
+                        location: 'Main Office',
+                        clockInTime: new Date(now - 3600000).toISOString(),
+                        clockOutTime: null,
+                        status: 'active'
+                    },
+                    {
+                        id: 2,
+                        sessionId: 'session_2',
+                        department: 'Mathematics',
+                        location: 'Lab 101',
+                        clockInTime: new Date(now - 7200000).toISOString(),
+                        clockOutTime: new Date(now - 1800000).toISOString(),
+                        status: 'completed'
+                    }
+                ];
+                clockIns = sampleClockIns;
+                localStorage.setItem('clockIns', JSON.stringify(clockIns));
+                
+                const sampleClockOuts = [
+                    {
+                        id: 101,
+                        sessionId: 'clockout_1',
+                        department: 'Physics',
+                        location: 'Science Building',
+                        clockOutTime: new Date(now - 5400000).toISOString(),
+                        status: 'active'
+                    },
+                    {
+                        id: 102,
+                        sessionId: 'clockout_2',
+                        department: 'Chemistry',
+                        location: 'Lab 202',
+                        clockOutTime: new Date(now - 10800000).toISOString(),
+                        status: 'completed'
+                    }
+                ];
+                clockOuts = sampleClockOuts;
+                localStorage.setItem('clockOuts', JSON.stringify(clockOuts));
+            }
+        }
+
+        function initPWA() {
+            if (!navigator.onLine) {
+                document.getElementById('offlineIndicator').style.display = 'block';
+            }
+            if (isAppInstalled()) {
+                document.body.classList.add('pwa-mode');
+            }
+        }
+
+        function setupEventListeners() {
+            document.getElementById('loginToggle').addEventListener('click', showLoginForm);
+            document.getElementById('signupToggle').addEventListener('click', showSignupForm);
+            document.getElementById('forgotPasswordLink').addEventListener('click', (e) => { e.preventDefault(); showForgotPasswordForm(); });
+            document.getElementById('backToLoginLink').addEventListener('click', (e) => { e.preventDefault(); showLoginForm(); });
+            document.getElementById('loginForm').addEventListener('submit', (e) => { e.preventDefault(); handleLogin(); });
+            document.getElementById('signupForm').addEventListener('submit', (e) => { e.preventDefault(); handleSignup(); });
+            document.getElementById('forgotPasswordForm').addEventListener('submit', (e) => { e.preventDefault(); handleForgotPassword(); });
+            document.getElementById('newClockInForm').addEventListener('submit', (e) => { e.preventDefault(); handleStartClockIn(); });
+            document.getElementById('newClockOutForm').addEventListener('submit', (e) => { e.preventDefault(); handleStartClockOut(); });
+        }
+
+        function showLoading(message = 'Processing...') {
+            document.getElementById('loadingMessage').textContent = message;
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        function showResult(type, title, message) {
+            const modal = document.getElementById('resultModal');
+            const content = document.getElementById('resultContent');
+            const icon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            
+            content.className = `result-content ${type === 'success' ? 'result-success' : 'result-error'}`;
+            icon.innerHTML = type === 'success' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-circle"></i>';
+            icon.style.color = type === 'success' ? '#44ff44' : '#ff4444';
+            resultTitle.textContent = title;
+            resultMessage.innerHTML = message;
+            modal.style.display = 'flex';
+        }
+
+        function closeResult() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        function showNotification(type, title, message) {
+            const existing = document.querySelectorAll('.notification');
+            existing.forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            let icon = 'fa-info-circle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            if (type === 'danger') icon = 'fa-times-circle';
+            
+            notification.innerHTML = `
+                <div class="notification-icon"><i class="fas ${icon}"></i></div>
+                <div class="notification-content">
+                    <div class="notification-title">${title}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3500);
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('forgotPasswordForm').classList.remove('active');
+            document.getElementById('loginToggle').classList.add('active');
+            document.getElementById('signupToggle').classList.remove('active');
+        }
+
+        function showSignupForm() {
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('forgotPasswordForm').classList.remove('active');
+            document.getElementById('signupToggle').classList.add('active');
+            document.getElementById('loginToggle').classList.remove('active');
+        }
+
+        function showForgotPasswordForm() {
+            document.getElementById('forgotPasswordForm').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('loginToggle').classList.remove('active');
+            document.getElementById('signupToggle').classList.remove('active');
+        }
+
+        async function handleSignup() {
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const userId = document.getElementById('userId').value;
+            const institution = document.getElementById('institution').value;
+            const department = document.getElementById('department').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const agree = document.getElementById('agreeTerms').checked;
+            
+            if (!name || !email || !userId || !institution || !department || !password || !confirm) {
+                showResult('error', 'Missing Fields', 'Please fill in all fields.');
+                return;
+            }
+            if (password !== confirm) {
+                showResult('error', 'Mismatch', 'Passwords do not match.');
+                return;
+            }
+            if (!agree) {
+                showResult('error', 'Terms', 'You must agree to the terms.');
+                return;
+            }
+            
+            showLoading('Creating your NSPM staff account...');
+            
+            try {
+                // Create mock user
+                const staffProfile = {
+                    id: 'user_' + Date.now(),
+                    name: name,
+                    email: email,
+                    staffId: userId,
+                    institution: institution,
+                    department: department,
+                    location: 'Main Office', // Default location
+                    role: 'staff',
+                    avatar: name.charAt(0).toUpperCase()
+                };
+                
+                users.push(staffProfile);
+                localStorage.setItem('smartTendanceUsers', JSON.stringify(users));
+                currentUser = staffProfile;
+                localStorage.setItem('currentUser', JSON.stringify(staffProfile));
+                
+                hideLoading();
+                showResult('success', 'Account Created!', 'Your NSPM staff account has been created successfully.');
+                
+                // Hide auth section and show app
+                setTimeout(() => {
+                    document.getElementById('authSection').style.display = 'none';
+                    showApp('clockin');
+                }, 1500);
+            } catch (error) {
+                hideLoading();
+                console.error(error);
+                showResult('error', 'Registration Failed', 'Could not create account. Please try again.');
+            }
+        }
+
+        async function handleLogin() {
+            const idNumber = document.getElementById('loginId').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!idNumber || !password) {
+                showResult('error', 'Missing Fields', 'Please enter both Staff ID and password.');
+                return;
+            }
+            
+            showLoading('Signing in...');
+            
+            try {
+                // Mock login
+                const mockUser = {
+                    id: 'user_demo',
+                    name: 'Demo Staff',
+                    email: 'demo@example.com',
+                    staffId: idNumber,
+                    institution: 'Demo University',
+                    department: 'Computer Science',
+                    location: 'Main Office',
+                    role: 'staff',
+                    avatar: 'D'
+                };
+                
+                currentUser = mockUser;
+                localStorage.setItem('currentUser', JSON.stringify(mockUser));
+                
+                hideLoading();
+                showResult('success', 'Login Successful!', `Welcome back, ${mockUser.name}!`);
+                
+                // Hide auth section and show app
+                setTimeout(() => {
+                    document.getElementById('authSection').style.display = 'none';
+                    showApp('clockin');
+                }, 1500);
+            } catch (error) {
+                hideLoading();
+                console.error(error);
+                showResult('error', 'Login Failed', 'Invalid staff ID or password.');
+            }
+        }
+
+        async function handleForgotPassword() {
+            const email = document.getElementById('forgotEmail').value;
+            if (!email) {
+                showResult('error', 'Missing Email', 'Please enter your email address.');
+                return;
+            }
+            showLoading('Sending reset instructions...');
+            setTimeout(() => {
+                hideLoading();
+                showResult('success', 'Check Your Email', 'Password reset instructions sent.');
+                showLoginForm();
+            }, 1500);
+        }
+
+        function logout() {
+            stopScanner();
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('landingPage').classList.add('active');
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('clockin').style.display = 'none';
+            document.getElementById('clockout').style.display = 'none';
+            document.getElementById('staffScanner').style.display = 'none';
+            document.getElementById('settings').style.display = 'none';
+            showLoginForm();
+        }
+
+        function updateStaffInfo(user) {
+            const panels = ['staffInfoPanel', 'staffInfoPanelClockout', 'staffInfoPanelScanner', 'staffInfoPanelSettings'];
+            panels.forEach(panelId => {
+                const panel = document.getElementById(panelId);
+                const avatar = document.getElementById(panelId.replace('Panel', 'Avatar'));
+                const dept = document.getElementById(panelId.replace('Panel', 'Dept'));
+                const location = document.getElementById(panelId.replace('Panel', 'Location'));
+                
+                if (user && panel) {
+                    panel.style.display = 'flex';
+                    if (avatar) avatar.textContent = user.name ? user.name.charAt(0).toUpperCase() : 'U';
+                    if (dept) dept.textContent = user.department || 'Computer Science';
+                    if (location) location.textContent = user.location || 'Main Office';
+                    
+                    // Also update settings
+                    document.getElementById('settingsStaffDept').textContent = user.department || 'Computer Science';
+                    document.getElementById('settingsStaffLocation').textContent = user.location || 'Main Office';
+                } else if (panel) {
+                    panel.style.display = 'none';
+                }
+            });
+        }
+
+        function showApp(appName) {
+            // Hide auth section and show app
+            document.getElementById('authSection').style.display = 'none';
+            
+            // Hide all app containers
+            document.querySelectorAll('.app-container').forEach(app => app.style.display = 'none');
+            
+            // Show selected app
+            document.getElementById(appName).style.display = 'block';
+            
+            updateStaffInfo(currentUser);
+            
+            if (appName === 'clockin') {
+                loadClockInPage();
+            } else if (appName === 'clockout') {
+                loadClockOutPage();
+                updateCompletedSessionsDropdown();
+            } else if (appName === 'staffScanner') {
+                // Reset scanner UI when switching to scanner tab
+                document.getElementById('camera-placeholder').style.display = 'flex';
+                document.getElementById('scanner-video').style.display = 'none';
+                document.getElementById('startScannerBtn').style.display = 'inline-block';
+                document.getElementById('stopScannerBtn').style.display = 'none';
+                document.getElementById('scanStatus').innerHTML = '<i class="fas fa-info-circle"></i> Scanner is ready';
+            }
+        }
+
+        function formatNumber(number) {
+            return number.toLocaleString('en-US');
+        }
+
+        // ==================== CLOCK IN PAGE ====================
+        function loadClockInPage() {
+            updateClockInStats();
+            updateClockInsTable();
+        }
+
+        function updateClockInStats() {
+            const totalClockIns = clockIns.length;
+            const activeSessions = clockIns.filter(c => c.status === 'active').length;
+            const totalStaff = new Set(clockIns.map(c => c.staffId)).size;
+            const attendanceRate = totalClockIns > 0 ? 85 : 0;
+            
+            document.getElementById('totalClockIns').textContent = formatNumber(totalClockIns);
+            document.getElementById('activeSessions').textContent = formatNumber(activeSessions);
+            document.getElementById('totalStaff').textContent = formatNumber(totalStaff || 1);
+            document.getElementById('attendanceRate').textContent = attendanceRate + '%';
+        }
+
+        function updateClockInsTable() {
+            const tbody = document.getElementById('clockInsTableBody');
+            tbody.innerHTML = '';
+            
+            if (clockIns.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ccc; padding: 40px;">
+                    <div style="font-size:48px;"><i class="fas fa-clock"></i></div>
+                    <h3>No Clock In Sessions</h3>
+                    <p>Start your first clock in session.</p>
+                    <button class="dashboard-btn dashboard-btn-primary" onclick="openClockInModal()"><i class="fas fa-plus"></i> Start Clock In</button>
+                </td></tr>`;
+                return;
+            }
+            
+            clockIns.sort((a, b) => new Date(b.clockInTime) - new Date(a.clockInTime));
+            
+            clockIns.forEach(ci => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><input type="checkbox" class="clockin-checkbox" value="${ci.sessionId || ci.id}"></td>
+                    <td>${ci.clockInTime ? new Date(ci.clockInTime).toLocaleString() : 'N/A'}</td>
+                    <td>${ci.department}</td>
+                    <td>${ci.location}</td>
+                    <td><span class="status-badge status-${ci.status === 'active' ? 'clockin' : 'clockout'}">${ci.status === 'active' ? 'ACTIVE' : 'COMPLETED'}</span></td>
+                    <td>
+                        ${ci.status === 'active' ? 
+                            `<button class="dashboard-btn dashboard-btn-warning" onclick="showQRModal('${ci.sessionId || ci.id}')"><i class="fas fa-qrcode"></i> Show QR</button>` :
+                            `<button class="dashboard-btn dashboard-btn-info" onclick="viewClockInDetails('${ci.sessionId || ci.id}')">View</button>`
+                        }
+                        <button class="dashboard-btn dashboard-btn-danger" onclick="deleteClockInRecord('${ci.sessionId || ci.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function openClockInModal() {
+            document.getElementById('newClockInForm').reset();
+            document.getElementById('newClockInModal').style.display = 'flex';
+        }
+
+        function closeClockInModal() {
+            document.getElementById('newClockInModal').style.display = 'none';
+        }
+
+        function handleStartClockIn() {
+            const department = document.getElementById('newClockInDepartment').value.trim();
+            const location = document.getElementById('newClockInLocation').value.trim();
+            
+            if (!department || !location) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            try {
+                // Generate unique session ID without staff info
+                const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                const newClockIn = {
+                    id: clockIns.length ? Math.max(...clockIns.map(c => c.id)) + 1 : 1,
+                    sessionId: sessionId,
+                    department: department,
+                    location: location,
+                    clockInTime: new Date().toISOString(),
+                    clockOutTime: null,
+                    status: 'active'
+                };
+                
+                clockIns.push(newClockIn);
+                localStorage.setItem('clockIns', JSON.stringify(clockIns));
+                
+                closeClockInModal();
+                loadClockInPage();
+                showNotification('success', 'Clock In Started', `Clock in started at ${location}.`);
+            } catch (error) {
+                console.error(error);
+                showNotification('danger', 'Error', 'Could not start clock in. Please try again.');
+            }
+        }
+
+        function deleteClockInRecord(sessionId) {
+            if (confirm('Delete this clock in record?')) {
+                const idx = clockIns.findIndex(c => c.sessionId === sessionId || c.id == sessionId);
+                if (idx !== -1) {
+                    clockIns.splice(idx, 1);
+                    localStorage.setItem('clockIns', JSON.stringify(clockIns));
+                    showNotification('success', 'Deleted', 'Record removed.');
+                    loadClockInPage();
+                }
+            }
+        }
+
+        function deleteSelectClockIns() {
+            const selected = document.querySelectorAll('.clockin-checkbox:checked');
+            if (selected.length === 0) {
+                alert('Select records to delete.');
+                return;
+            }
+            
+            if (confirm(`Delete ${selected.length} selected record(s)?`)) {
+                selected.forEach(cb => {
+                    const id = cb.value;
+                    const idx = clockIns.findIndex(c => c.sessionId === id || c.id == id);
+                    if (idx !== -1) {
+                        clockIns.splice(idx, 1);
+                    }
+                });
+                
+                localStorage.setItem('clockIns', JSON.stringify(clockIns));
+                showNotification('success', 'Deleted', `${selected.length} record(s) removed.`);
+                loadClockInPage();
+            }
+        }
+
+        function toggleSelectAllClockIns(cb) {
+            document.querySelectorAll('.clockin-checkbox').forEach(c => c.checked = cb.checked);
+        }
+
+        function viewClockInDetails(sessionId) {
+            const ci = clockIns.find(c => c.sessionId === sessionId || c.id == sessionId);
+            if (!ci) return;
+            
+            const clockInTime = ci.clockInTime ? new Date(ci.clockInTime).toLocaleString() : 'N/A';
+            const clockOutTime = ci.clockOutTime ? new Date(ci.clockOutTime).toLocaleString() : 'Not clocked out';
+            
+            let msg = `📋 Clock In Details:\n\n`;
+            msg += `🏢 Department: ${ci.department}\n`;
+            msg += `📍 Location: ${ci.location}\n`;
+            msg += `⏱️ Clock In: ${clockInTime}\n`;
+            msg += `⏱️ Clock Out: ${clockOutTime}\n`;
+            msg += `📊 Status: ${ci.status === 'active' ? 'ACTIVE' : 'COMPLETED'}`;
+            
+            alert(msg);
+        }
+
+        // ==================== CLOCK OUT PAGE ====================
+        function loadClockOutPage() {
+            updateClockOutStats();
+            updateClockOutTables();
+        }
+
+        function updateClockOutStats() {
+            const activeClockOuts = clockOuts.filter(c => c.status === 'active');
+            const completedClockOuts = clockOuts.filter(c => c.status === 'completed');
+            
+            document.getElementById('totalClockOuts').textContent = formatNumber(clockOuts.length);
+            
+            const today = new Date().toISOString().split('T')[0];
+            const completedToday = completedClockOuts.filter(c => c.clockOutTime && c.clockOutTime.startsWith(today)).length;
+            document.getElementById('completedToday').textContent = formatNumber(completedToday);
+            
+            const avgDuration = 45; // Mock average
+            document.getElementById('avgDuration').textContent = avgDuration + ' min';
+            
+            const totalSessions = clockOuts.length + clockIns.length;
+            const completionRate = totalSessions > 0 ? Math.round((completedClockOuts.length / totalSessions) * 100) : 0;
+            document.getElementById('completionRate').textContent = completionRate + '%';
+        }
+
+        function updateClockOutTables() {
+            // Active clock outs table
+            const activeTbody = document.getElementById('clockOutTableBody');
+            activeTbody.innerHTML = '';
+            
+            const activeClockOuts = clockOuts.filter(c => c.status === 'active');
+            
+            if (activeClockOuts.length === 0) {
+                activeTbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ccc; padding: 40px;">
+                    <div style="font-size:48px;"><i class="fas fa-door-open"></i></div>
+                    <h3>No Active Clock Out Sessions</h3>
+                    <p>Start a clock out session.</p>
+                    <button class="dashboard-btn dashboard-btn-primary" onclick="openClockOutModal()"><i class="fas fa-plus"></i> Start Clock Out</button>
+                </td></tr>`;
+            } else {
+                activeClockOuts.sort((a, b) => new Date(b.clockOutTime) - new Date(a.clockOutTime));
+                activeClockOuts.forEach(co => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><input type="checkbox" class="clockout-checkbox" value="${co.sessionId || co.id}"></td>
+                        <td>${co.clockOutTime ? new Date(co.clockOutTime).toLocaleString() : 'N/A'}</td>
+                        <td>${co.department}</td>
+                        <td>${co.location}</td>
+                        <td><span class="status-badge status-clockout">PENDING</span></td>
+                        <td>
+                            <button class="dashboard-btn dashboard-btn-warning" onclick="showClockOutQRModal('${co.sessionId || co.id}')"><i class="fas fa-qrcode"></i> Show QR</button>
+                            <button class="dashboard-btn dashboard-btn-success" onclick="completeClockOut('${co.sessionId || co.id}')">Complete</button>
+                        </td>
+                    `;
+                    activeTbody.appendChild(row);
+                });
+            }
+            
+            // Update completed sessions dropdown
+            updateCompletedSessionsDropdown();
+        }
+
+        function updateCompletedSessionsDropdown() {
+            const select = document.getElementById('completedSessionSelect');
+            if (!select) return;
+            
+            const completedSessions = clockOuts.filter(c => c.status === 'completed');
+            
+            select.innerHTML = '<option value="">-- Select a completed session --</option>';
+            
+            completedSessions.sort((a, b) => new Date(b.clockOutTime) - new Date(a.clockOutTime));
+            
+            completedSessions.forEach(session => {
+                const option = document.createElement('option');
+                option.value = session.sessionId || session.id;
+                option.textContent = `${session.department} - ${session.location} (${new Date(session.clockOutTime).toLocaleString()})`;
+                select.appendChild(option);
+            });
+        }
+
+        function loadCompletedSessionAttendance() {
+            const select = document.getElementById('completedSessionSelect');
+            const sessionId = select.value;
+            const container = document.getElementById('sessionAttendanceContainer');
+            const tbody = document.getElementById('staffAttendanceBody');
+            
+            if (!sessionId) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            // Get attendance records for this session from Firebase
+            database.ref(`scans/${sessionId}`).once('value').then(snapshot => {
+                const scans = snapshot.val();
+                const sessionAttendance = scans ? Object.values(scans) : [];
+                
+                if (sessionAttendance.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px;">No staff have clocked out in this session yet.</td></tr>`;
+                } else {
+                    tbody.innerHTML = '';
+                    sessionAttendance.sort((a, b) => b.timestamp - a.timestamp);
+                    
+                    sessionAttendance.forEach(record => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${record.staffName || 'Unknown'}</td>
+                            <td>${record.staffId || 'Unknown'}</td>
+                            <td>${record.department || 'Unknown'}</td>
+                            <td>${record.location || 'Unknown'}</td>
+                            <td>${new Date(record.timestamp).toLocaleTimeString()}</td>
+                            <td><span class="present-badge">✅ CLOCKED ${record.type === 'clockin' ? 'IN' : 'OUT'}</span></td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                }
+                
+                container.style.display = 'block';
+            }).catch(error => {
+                console.error('Error loading attendance:', error);
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px;">Error loading attendance data.</td></tr>`;
+                container.style.display = 'block';
+            });
+        }
+
+        function openClockOutModal() {
+            document.getElementById('newClockOutForm').reset();
+            document.getElementById('newClockOutModal').style.display = 'flex';
+        }
+
+        function closeClockOutModal() {
+            document.getElementById('newClockOutModal').style.display = 'none';
+        }
+
+        function handleStartClockOut() {
+            const department = document.getElementById('newClockOutDepartment').value.trim();
+            const location = document.getElementById('newClockOutLocation').value.trim();
+            
+            if (!department || !location) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            try {
+                const sessionId = 'clockout_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                const newClockOut = {
+                    id: clockOuts.length ? Math.max(...clockOuts.map(c => c.id)) + 1 : 101,
+                    sessionId: sessionId,
+                    department: department,
+                    location: location,
+                    clockOutTime: new Date().toISOString(),
+                    status: 'active'
+                };
+                
+                clockOuts.push(newClockOut);
+                localStorage.setItem('clockOuts', JSON.stringify(clockOuts));
+                
+                closeClockOutModal();
+                loadClockOutPage();
+                showNotification('success', 'Clock Out Started', `Clock out started at ${location}.`);
+            } catch (error) {
+                console.error(error);
+                showNotification('danger', 'Error', 'Could not start clock out. Please try again.');
+            }
+        }
+
+        function completeClockOut(sessionId) {
+            const co = clockOuts.find(c => c.sessionId === sessionId || c.id == sessionId);
+            if (co && co.status === 'active') {
+                co.status = 'completed';
+                localStorage.setItem('clockOuts', JSON.stringify(clockOuts));
+                loadClockOutPage();
+                showNotification('success', 'Clock Out Completed', `Clock out session completed.`);
+            }
+        }
+
+        function deleteSelectClockOuts() {
+            const selected = document.querySelectorAll('.clockout-checkbox:checked');
+            if (selected.length === 0) {
+                alert('Select records to delete.');
+                return;
+            }
+            
+            if (confirm(`Delete ${selected.length} active session(s)?`)) {
+                selected.forEach(cb => {
+                    const id = cb.value;
+                    const idx = clockOuts.findIndex(c => c.sessionId === id || c.id == id);
+                    if (idx !== -1) {
+                        clockOuts.splice(idx, 1);
+                    }
+                });
+                
+                localStorage.setItem('clockOuts', JSON.stringify(clockOuts));
+                showNotification('success', 'Deleted', `${selected.length} session(s) removed.`);
+                loadClockOutPage();
+            }
+        }
+
+        function toggleSelectAllClockOuts(cb) {
+            document.querySelectorAll('.clockout-checkbox').forEach(c => c.checked = cb.checked);
+        }
+
+        function deleteClockOut(sessionId) {
+            if (confirm('Delete this clock out record?')) {
+                const idx = clockOuts.findIndex(c => c.sessionId === sessionId || c.id == sessionId);
+                if (idx !== -1) {
+                    clockOuts.splice(idx, 1);
+                    localStorage.setItem('clockOuts', JSON.stringify(clockOuts));
+                    showNotification('success', 'Deleted', 'Record removed.');
+                    loadClockOutPage();
+                }
+            }
+        }
+
+        function viewClockOutDetails(sessionId) {
+            const co = clockOuts.find(c => c.sessionId === sessionId || c.id == sessionId);
+            if (!co) return;
+            
+            const clockOutTime = co.clockOutTime ? new Date(co.clockOutTime).toLocaleString() : 'N/A';
+            
+            let msg = `📋 Clock Out Details:\n\n`;
+            msg += `🏢 Department: ${co.department}\n`;
+            msg += `📍 Location: ${co.location}\n`;
+            msg += `⏱️ Clock Out: ${clockOutTime}\n`;
+            msg += `📊 Status: ${co.status === 'active' ? 'PENDING' : 'COMPLETED'}`;
+            
+            alert(msg);
+        }
+
+        function clearCompletedSessions() {
+            if (confirm('Delete ALL completed clock out sessions? This action cannot be undone.')) {
+                clockOuts = clockOuts.filter(c => c.status === 'active');
+                localStorage.setItem('clockOuts', JSON.stringify(clockOuts));
+                showNotification('success', 'Cleared', 'All completed sessions have been cleared.');
+                loadClockOutPage();
+                document.getElementById('sessionAttendanceContainer').style.display = 'none';
+            }
+        }
+
+        // ==================== EXPORT FUNCTIONS ====================
+        function exportClockInData(format) {
+            if (clockIns.length === 0) {
+                showNotification('warning', 'No Data', 'No clock in records to export.');
+                return;
+            }
+            
+            const records = clockIns.map(r => ({
+                'Department': r.department,
+                'Location': r.location,
+                'Clock In Time': r.clockInTime ? new Date(r.clockInTime).toLocaleString() : 'N/A',
+                'Clock Out Time': r.clockOutTime ? new Date(r.clockOutTime).toLocaleString() : 'N/A',
+                'Status': r.status === 'active' ? 'Active' : 'Completed'
+            }));
+            
+            if (format === 'csv') {
+                exportToCSV(records, `clockin_records_${Date.now()}`);
+            } else if (format === 'excel') {
+                exportToExcel(records, `clockin_records_${Date.now()}`);
+            } else if (format === 'pdf') {
+                exportToPDF(records, 'Clock In Records', `clockin_records_${Date.now()}`);
+            }
+        }
+
+        function exportClockoutData() {
+            const completedSessions = clockOuts.filter(c => c.status === 'completed');
+            if (completedSessions.length === 0) {
+                showNotification('warning', 'No Data', 'No completed sessions to export.');
+                return;
+            }
+            
+            const records = completedSessions.map(r => ({
+                'Department': r.department,
+                'Location': r.location,
+                'Clock Out Time': r.clockOutTime ? new Date(r.clockOutTime).toLocaleString() : 'N/A',
+                'Status': 'Completed'
+            }));
+            
+            exportToCSV(records, `clockout_records_${Date.now()}`);
+        }
+
+        function exportAllData() {
+            if (clockIns.length === 0 && clockOuts.length === 0) {
+                showNotification('warning', 'No Data', 'No records to export.');
+                return;
+            }
+            
+            const allRecords = [
+                ...clockIns.map(r => ({
+                    'Type': 'Clock In',
+                    'Department': r.department,
+                    'Location': r.location,
+                    'Time': r.clockInTime ? new Date(r.clockInTime).toLocaleString() : 'N/A',
+                    'Status': r.status
+                })),
+                ...clockOuts.map(r => ({
+                    'Type': 'Clock Out',
+                    'Department': r.department,
+                    'Location': r.location,
+                    'Time': r.clockOutTime ? new Date(r.clockOutTime).toLocaleString() : 'N/A',
+                    'Status': r.status
+                }))
+            ];
+            
+            exportToCSV(allRecords, `all_attendance_records_${Date.now()}`);
+        }
+
+        function exportToCSV(data, filename) {
+            const headers = Object.keys(data[0]);
+            const csvRows = [];
+            csvRows.push(headers.join(','));
+            
+            for (const record of data) {
+                const values = headers.map(header => {
+                    const value = record[header] || '';
+                    return `"${value.toString().replace(/"/g, '""')}"`;
+                });
+                csvRows.push(values.join(','));
+            }
+            
+            const csvString = csvRows.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${filename}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('success', 'Exported', `${data.length} records exported to CSV.`);
+        }
+
+        function exportToExcel(data, filename) {
+            try {
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.json_to_sheet(data);
+                XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+                XLSX.writeFile(wb, `${filename}.xlsx`);
+                showNotification('success', 'Exported', `${data.length} records exported to Excel.`);
+            } catch (error) {
+                console.error('Excel export error:', error);
+                showNotification('danger', 'Export Failed', 'Could not export to Excel. Please try again.');
+            }
+        }
+
+        function exportToPDF(data, title, filename) {
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                doc.text(title, 14, 16);
+                doc.setFontSize(10);
+                
+                const headers = Object.keys(data[0]);
+                const rows = data.map(item => headers.map(header => item[header] || ''));
+                
+                doc.autoTable({
+                    head: [headers],
+                    body: rows,
+                    startY: 20,
+                    styles: { fontSize: 8 },
+                    headStyles: { fillColor: [68, 255, 68] }
+                });
+                
+                doc.save(`${filename}.pdf`);
+                showNotification('success', 'Exported', `${data.length} records exported to PDF.`);
+            } catch (error) {
+                console.error('PDF export error:', error);
+                showNotification('danger', 'Export Failed', 'Could not export to PDF. Please try again.');
+            }
+        }
+
+        // ==================== QR MODAL (Clock In) ====================
+        function showQRModal(sessionId) {
+            const ci = clockIns.find(c => c.sessionId === sessionId || c.id == sessionId);
+            if (!ci) return;
+            
+            currentSessionId = ci.sessionId || ci.id;
+            document.getElementById('qrStaffDept').textContent = ci.department;
+            document.getElementById('qrStaffLocation').textContent = ci.location;
+            document.getElementById('qrSessionId').textContent = currentSessionId;
+            
+            generateQRCode(ci, 'qrCodeContainer', 'qrTimer', 'timerValue', 'qrModal', false);
+            document.getElementById('qrModal').style.display = 'flex';
+            startQRTimer(10, 'qrTimer', 'timerValue', 'qrModal');
+            updateScanStatus(currentSessionId);
+            showNotification('info', 'QR Code Generated', `Clock In QR for ${ci.department} is active for 10 minutes.`);
+        }
+
+        // ==================== CLOCK OUT QR MODAL ====================
+        function showClockOutQRModal(sessionId) {
+            const co = clockOuts.find(c => c.sessionId === sessionId || c.id == sessionId);
+            if (!co) return;
+            
+            currentClockOutSessionId = co.sessionId || co.id;
+            document.getElementById('clockOutQrStaffDept').textContent = co.department;
+            document.getElementById('clockOutQrStaffLocation').textContent = co.location;
+            document.getElementById('clockOutQrSessionId').textContent = currentClockOutSessionId;
+            
+            generateQRCode(co, 'clockOutQrCodeContainer', 'clockOutQrTimer', 'clockOutTimerValue', 'clockOutQrModal', true);
+            document.getElementById('clockOutQrModal').style.display = 'flex';
+            startClockOutQRTimer(10);
+            updateClockOutScanStatus(currentClockOutSessionId);
+            showNotification('info', 'Clock Out QR Generated', `Clock Out QR for ${co.department} is active for 10 minutes.`);
+        }
+
+        function generateQRCode(item, containerId, timerId, timerValueId, modalId, isClockOut = false) {
+            const qrData = {
+                sessionId: item.sessionId,
+                department: item.department,
+                location: item.location,
+                timestamp: Date.now(),
+                type: isClockOut ? 'clockout' : 'clockin'
+            };
+            
+            const container = document.getElementById(containerId);
+            container.innerHTML = '<div><i class="fas fa-spinner fa-spin"></i><br>Generating...</div>';
+            
+            try {
+                const encoded = encodeURIComponent(JSON.stringify(qrData));
+                const img = document.createElement('img');
+                img.className = 'qr-code-image';
+                img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encoded}`;
+                img.alt = 'QR Code';
+                img.onload = () => {
+                    container.innerHTML = '';
+                    container.appendChild(img);
+                };
+                img.onerror = () => generateLocalQRCode(JSON.stringify(qrData), container);
+                container.appendChild(img);
+            } catch (e) {
+                generateLocalQRCode(JSON.stringify(qrData), container);
+            }
+        }
+
+        function generateLocalQRCode(str, container) {
+            try {
+                if (typeof QRCode !== 'undefined') {
+                    const canvas = document.createElement('canvas');
+                    QRCode.toCanvas(canvas, str, { width: 200, height: 200 }, function(err) {
+                        if (err) {
+                            container.innerHTML = '<div>Error generating QR</div>';
+                        } else {
+                            container.innerHTML = '';
+                            container.appendChild(canvas);
+                        }
+                    });
+                } else {
+                    container.innerHTML = '<div>QR library not available</div>';
+                }
+            } catch (e) {
+                container.innerHTML = '<div>Error generating QR</div>';
+            }
+        }
+
+        function startQRTimer(minutes, timerId, valueId, modalId) {
+            let timeLeft = minutes * 60;
+            if (qrTimerInterval) clearInterval(qrTimerInterval);
+            
+            const update = () => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById(valueId).textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(qrTimerInterval);
+                    document.getElementById(modalId).style.display = 'none';
+                    showNotification('warning', 'QR Expired', 'The QR code has expired. Please generate a new one.');
+                }
+                timeLeft--;
+            };
+            
+            update();
+            qrTimerInterval = setInterval(update, 1000);
+        }
+
+        function startClockOutQRTimer(minutes) {
+            let timeLeft = minutes * 60;
+            if (clockOutQrTimerInterval) clearInterval(clockOutQrTimerInterval);
+            
+            const update = () => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById('clockOutTimerValue').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(clockOutQrTimerInterval);
+                    document.getElementById('clockOutQrModal').style.display = 'none';
+                    showNotification('warning', 'QR Expired', 'The Clock Out QR code has expired. Please generate a new one.');
+                }
+                timeLeft--;
+            };
+            
+            update();
+            clockOutQrTimerInterval = setInterval(update, 1000);
+        }
+
+        function updateScanStatus(sessionId) {
+            // Update from Firebase
+            database.ref(`scans/${sessionId}`).once('value').then(snapshot => {
+                const scans = snapshot.val();
+                const scanned = scans ? Object.keys(scans).length : 0;
+                document.getElementById('scannedCount').textContent = scanned;
+                document.getElementById('totalStaffCount').textContent = '?';
+                
+                const progress = scanned > 0 ? Math.min(scanned * 20, 100) : 0;
+                const bar = document.getElementById('scanProgressBar');
+                if (bar) bar.style.width = progress + '%';
+                
+                if (scanned > 0) {
+                    document.getElementById('liveStatus').textContent = `${scanned} staff scanned`;
+                    document.getElementById('autoScanInfo').innerHTML = `<i class="fas fa-check-circle"></i> ${scanned} staff have scanned`;
+                } else {
+                    document.getElementById('liveStatus').textContent = 'Waiting for scans...';
+                    document.getElementById('autoScanInfo').innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Waiting for staff to scan...';
+                }
+            });
+        }
+
+        function updateClockOutScanStatus(sessionId) {
+            database.ref(`scans/${sessionId}`).once('value').then(snapshot => {
+                const scans = snapshot.val();
+                const scanned = scans ? Object.keys(scans).length : 0;
+                document.getElementById('clockOutScannedCount').textContent = scanned;
+                
+                const progress = scanned > 0 ? Math.min(scanned * 20, 100) : 0;
+                const bar = document.getElementById('clockOutScanProgressBar');
+                if (bar) bar.style.width = progress + '%';
+                
+                if (scanned > 0) {
+                    document.getElementById('clockOutAutoScanInfo').innerHTML = `<i class="fas fa-check-circle"></i> ${scanned} staff have clocked out`;
+                } else {
+                    document.getElementById('clockOutAutoScanInfo').innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Waiting for staff to clock out...';
+                }
+            });
+        }
+
+        function refreshQRCode() {
+            if (currentSessionId) {
+                const ci = clockIns.find(c => c.sessionId === currentSessionId || c.id == currentSessionId);
+                if (ci) {
+                    generateQRCode(ci, 'qrCodeContainer', 'qrTimer', 'timerValue', 'qrModal', false);
+                    startQRTimer(10, 'qrTimer', 'timerValue', 'qrModal');
+                    showNotification('info', 'QR Refreshed', 'New clock in QR code generated.');
+                }
+            }
+        }
+
+        function refreshClockOutQRCode() {
+            if (currentClockOutSessionId) {
+                const co = clockOuts.find(c => c.sessionId === currentClockOutSessionId || c.id == currentClockOutSessionId);
+                if (co) {
+                    generateQRCode(co, 'clockOutQrCodeContainer', 'clockOutQrTimer', 'clockOutTimerValue', 'clockOutQrModal', true);
+                    startClockOutQRTimer(10);
+                    showNotification('info', 'QR Refreshed', 'New clock out QR code generated.');
+                }
+            }
+        }
+
+        function closeQRModal() {
+            document.getElementById('qrModal').style.display = 'none';
+            if (qrTimerInterval) clearInterval(qrTimerInterval);
+            currentSessionId = null;
+        }
+
+        function closeClockOutQRModal() {
+            document.getElementById('clockOutQrModal').style.display = 'none';
+            if (clockOutQrTimerInterval) clearInterval(clockOutQrTimerInterval);
+            currentClockOutSessionId = null;
+        }
+
+        // ==================== SCANNER FUNCTIONS ====================
+        async function startScanner() {
+            try {
+                scannerVideo = document.getElementById('scanner-video');
+                scannerCanvas = document.getElementById('scanner-canvas');
+                scannerContext = scannerCanvas.getContext('2d');
+                
+                // Request camera access
+                scannerStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'environment' } 
+                });
+                
+                scannerVideo.srcObject = scannerStream;
+                await scannerVideo.play();
+                
+                // Show video, hide placeholder
+                document.getElementById('camera-placeholder').style.display = 'none';
+                scannerVideo.style.display = 'block';
+                document.getElementById('startScannerBtn').style.display = 'none';
+                document.getElementById('stopScannerBtn').style.display = 'inline-block';
+                
+                isScanning = true;
+                document.getElementById('scanStatus').innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Scanning for QR codes...';
+                
+                // Start scanning loop
+                scanInterval = setInterval(scanForQR, 500);
+                
+            } catch (error) {
+                console.error('Camera error:', error);
+                showResult('error', 'Camera Error', 'Could not access camera. Please check permissions.');
+            }
+        }
+
+        function stopScanner() {
+            if (scannerStream) {
+                scannerStream.getTracks().forEach(track => track.stop());
+                scannerStream = null;
+            }
+            
+            if (scanInterval) {
+                clearInterval(scanInterval);
+                scanInterval = null;
+            }
+            
+            isScanning = false;
+            
+            // Show placeholder, hide video
+            document.getElementById('camera-placeholder').style.display = 'flex';
+            scannerVideo.style.display = 'none';
+            document.getElementById('startScannerBtn').style.display = 'inline-block';
+            document.getElementById('stopScannerBtn').style.display = 'none';
+            document.getElementById('scanStatus').innerHTML = '<i class="fas fa-info-circle"></i> Scanner is ready';
+        }
+
+        function scanForQR() {
+            if (!isScanning || !scannerVideo || scannerVideo.readyState !== scannerVideo.HAVE_ENOUGH_DATA) {
+                return;
+            }
+            
+            // Set canvas dimensions to match video
+            scannerCanvas.width = scannerVideo.videoWidth;
+            scannerCanvas.height = scannerVideo.videoHeight;
+            
+            // Draw video frame to canvas
+            scannerContext.drawImage(scannerVideo, 0, 0, scannerCanvas.width, scannerCanvas.height);
+            
+            // Get image data for QR scanning
+            const imageData = scannerContext.getImageData(0, 0, scannerCanvas.width, scannerCanvas.height);
+            
+            // Use jsQR to detect QR code
+            const code = jsQR(imageData.data, imageData.width, imageData.height);
+            
+            if (code) {
+                console.log('QR Code detected:', code.data);
+                processScannedQR(code.data);
+            }
+        }
+
+        function processScannedQR(qrData) {
+            try {
+                const data = JSON.parse(qrData);
+                
+                // Check if it's a clock in or clock out QR code
+                if (data.type === 'clockin') {
+                    recordClockInFromQR(data);
+                } else if (data.type === 'clockout') {
+                    recordClockOutFromQR(data);
+                } else {
+                    showResult('error', 'Invalid QR Code', 'This QR code is not a valid attendance code.');
+                }
+            } catch (error) {
+                console.error('Error parsing QR data:', error);
+                showResult('error', 'Invalid QR Code', 'Could not read QR code data.');
+            }
+        }
+
+        function recordClockInFromQR(data) {
+            // Check if this session exists in clockIns
+            let session = clockIns.find(s => s.sessionId === data.sessionId);
+            
+            if (!session) {
+                // Create a new session from QR data
+                session = {
+                    id: clockIns.length + 1,
+                    sessionId: data.sessionId,
+                    department: data.department,
+                    location: data.location,
+                    clockInTime: new Date().toISOString(),
+                    clockOutTime: null,
+                    status: 'active'
+                };
+                clockIns.push(session);
+            }
+            
+            // Record attendance for current user
+            const attendanceRecord = {
+                id: 'attendance_' + Date.now(),
+                sessionId: data.sessionId,
+                staffId: currentUser.staffId,
+                staffName: currentUser.name,
+                department: data.department,
+                location: data.location,
+                timestamp: Date.now(),
+                type: 'clockin'
+            };
+            
+            // Save to Firebase (nspm-d4b5b)
+            const scanRef = database.ref(`scans/${data.sessionId}/${currentUser.staffId.replace(/\//g, '_')}`);
+            scanRef.set(attendanceRecord).then(() => {
+                // Save to local attendance records
+                if (!localStorage.getItem('attendanceRecords')) {
+                    localStorage.setItem('attendanceRecords', JSON.stringify([]));
+                }
+                const records = JSON.parse(localStorage.getItem('attendanceRecords'));
+                records.push(attendanceRecord);
+                localStorage.setItem('attendanceRecords', JSON.stringify(records));
+                attendanceRecords = records;
+                
+                // Update session scanned staff
+                if (!session.scannedStaff) {
+                    session.scannedStaff = [];
+                }
+                if (!session.scannedStaff.includes(currentUser.staffId)) {
+                    session.scannedStaff.push(currentUser.staffId);
+                }
+                localStorage.setItem('clockIns', JSON.stringify(clockIns));
+                
+                showResult('success', 'Clock In Successful!', 
+                    `You have successfully clocked in at ${data.location}<br>
+                     Department: ${data.department}<br>
+                     Time: ${new Date().toLocaleTimeString()}`);
+                
+                // Stop scanner after successful scan
+                setTimeout(() => {
+                    stopScanner();
+                }, 2000);
+            }).catch(error => {
+                console.error('Error saving attendance:', error);
+                showResult('error', 'Error', 'Could not save attendance record.');
+            });
+        }
+
+        function recordClockOutFromQR(data) {
+            // Check if this session exists in clockOuts
+            let session = clockOuts.find(s => s.sessionId === data.sessionId);
+            
+            if (!session) {
+                // Create a new session from QR data
+                session = {
+                    id: clockOuts.length + 1,
+                    sessionId: data.sessionId,
+                    department: data.department,
+                    location: data.location,
+                    clockOutTime: new Date().toISOString(),
+                    status: 'active'
+                };
+                clockOuts.push(session);
+            }
+            
+            // Record attendance for current user
+            const attendanceRecord = {
+                id: 'attendance_' + Date.now(),
+                sessionId: data.sessionId,
+                staffId: currentUser.staffId,
+                staffName: currentUser.name,
+                department: data.department,
+                location: data.location,
+                timestamp: Date.now(),
+                type: 'clockout'
+            };
+            
+            // Save to Firebase (nspm-d4b5b)
+            const scanRef = database.ref(`scans/${data.sessionId}/${currentUser.staffId.replace(/\//g, '_')}`);
+            scanRef.set(attendanceRecord).then(() => {
+                // Save to local attendance records
+                if (!localStorage.getItem('attendanceRecords')) {
+                    localStorage.setItem('attendanceRecords', JSON.stringify([]));
+                }
+                const records = JSON.parse(localStorage.getItem('attendanceRecords'));
+                records.push(attendanceRecord);
+                localStorage.setItem('attendanceRecords', JSON.stringify(records));
+                attendanceRecords = records;
+                
+                // Update session scanned staff
+                if (!session.scannedStaff) {
+                    session.scannedStaff = [];
+                }
+                if (!session.scannedStaff.includes(currentUser.staffId)) {
+                    session.scannedStaff.push(currentUser.staffId);
+                }
+                localStorage.setItem('clockOuts', JSON.stringify(clockOuts));
+                
+                // Update the completed sessions dropdown and reload attendance if this session is selected
+                updateCompletedSessionsDropdown();
+                
+                // Check if this session is currently selected in the dropdown
+                const select = document.getElementById('completedSessionSelect');
+                if (select.value === session.sessionId) {
+                    loadCompletedSessionAttendance();
+                }
+                
+                showResult('success', 'Clock Out Successful!', 
+                    `You have successfully clocked out at ${data.location}<br>
+                     Department: ${data.department}<br>
+                     Time: ${new Date().toLocaleTimeString()}<br>
+                     Your attendance has been recorded in the completed sessions list.`);
+                
+                // Stop scanner after successful scan
+                setTimeout(() => {
+                    stopScanner();
+                }, 2000);
+            }).catch(error => {
+                console.error('Error saving attendance:', error);
+                showResult('error', 'Error', 'Could not save attendance record.');
+            });
+        }
+
+        // ==================== SETTINGS ====================
+        function toggleDarkMode(enabled) {
+            document.body.classList.toggle('light-mode', !enabled);
+        }
+    </script>
+</body>
+</html>
